@@ -3,6 +3,7 @@ import Header from '../components/Header'
 import Footer from '../components/Footer'
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/mobilidade' },
   title: 'Mobilidade e Cura | Clínica Selene',
   description: 'Terapias de mobilidade e cura corporal: Massoterapia, Shiatsu, Quiropraxia, Reflexologia, Drenagem Linfática, Liberação Miofascial, Yoga e Abordagem Integrada.',
 }

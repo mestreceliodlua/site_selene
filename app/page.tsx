@@ -152,10 +152,15 @@ export default function HomePage() {
             <div className="mx-auto w-full max-w-[280px] aspect-[3/4] rounded-2xl overflow-hidden border-2 border-[#d4af37]/50 shadow-lg">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/images/terapeuta-celio-dlua.jpg"
+                src="/images/terapeuta-celio-dlua-480.webp"
+                srcSet="/images/terapeuta-celio-dlua-480.webp 480w, /images/terapeuta-celio-dlua-720.webp 720w"
+                sizes="(max-width: 768px) 80vw, 280px"
+                width={480}
+                height={855}
                 alt="Mestre Célio D'Lua na Clínica Selene"
                 className="w-full h-full object-cover object-top"
                 loading="lazy"
+                decoding="async"
               />
             </div>
             <div>

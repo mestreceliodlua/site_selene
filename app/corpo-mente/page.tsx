@@ -4,6 +4,7 @@ import Footer from '../components/Footer'
 import Link from 'next/link'
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/corpo-mente' },
   title: 'Corpo & Mente | Clínica Selene',
   description:
     'A Terapia Integrativa do Movimento une psicanálise, TCC, artes marciais e terapias holísticas para equilíbrio corpo-mente. Conheça os 4 pilares na Clínica Selene.',
@@ -131,10 +132,15 @@ export default function CorpoMentePage() {
             <div className="mx-auto w-full max-w-sm aspect-[3/4] rounded-2xl overflow-hidden border-2 border-[#D4AF37]/50 shadow-lg">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/images/terapeuta-celio-dlua.jpg"
+                src="/images/terapeuta-celio-dlua-480.webp"
+                srcSet="/images/terapeuta-celio-dlua-480.webp 480w, /images/terapeuta-celio-dlua-720.webp 720w"
+                sizes="(max-width: 768px) 80vw, 384px"
+                width={480}
+                height={855}
                 alt="Mestre Célio D'Lua na Clínica Selene"
                 className="w-full h-full object-cover object-top"
                 loading="lazy"
+                decoding="async"
               />
             </div>
             <div>
@@ -172,10 +178,15 @@ export default function CorpoMentePage() {
             <figure className="bg-white rounded-2xl border-t-4 border-[#6B4C9A] p-4 shadow-[0_4px_12px_rgba(74,26,107,0.15)]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/images/cartaz-institucional.jpg"
+                src="/images/cartaz-institucional-640.webp"
+                srcSet="/images/cartaz-institucional-640.webp 640w, /images/cartaz-institucional-960.webp 960w"
+                sizes="(max-width: 768px) 92vw, 45vw"
+                width={640}
+                height={700}
                 alt="Cartaz institucional com a trajetória de Mestre Célio D'Lua"
                 className="w-full h-auto rounded-xl"
                 loading="lazy"
+                decoding="async"
               />
               <figcaption className="text-xs text-[#4a3b5c] text-center mt-3">
                 Trajetória institucional — artes marciais, terapias, educação e cultura.
@@ -184,10 +195,15 @@ export default function CorpoMentePage() {
             <figure className="bg-white rounded-2xl border-t-4 border-[#6B4C9A] p-4 shadow-[0_4px_12px_rgba(74,26,107,0.15)]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/images/retrato-artistico.jpg"
+                src="/images/retrato-artistico-640.webp"
+                srcSet="/images/retrato-artistico-640.webp 640w, /images/retrato-artistico-780.webp 780w"
+                sizes="(max-width: 768px) 92vw, 45vw"
+                width={640}
+                height={905}
                 alt="Retrato artístico de Mestre Célio D'Lua"
                 className="w-full h-auto rounded-xl"
                 loading="lazy"
+                decoding="async"
               />
               <figcaption className="text-xs text-[#4a3b5c] text-center mt-3">
                 Retrato artístico — arte, cultura e autoria.

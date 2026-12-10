@@ -310,10 +310,15 @@ export default function ContatoPage() {
                 <div className="mx-auto mb-4 w-full max-w-[260px] aspect-[3/4] rounded-2xl overflow-hidden border-2 border-[#D4AF37]/60 shadow-xl">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src="/images/terapeuta-celio-dlua.jpg"
+                    src="/images/terapeuta-celio-dlua-480.webp"
+                    srcSet="/images/terapeuta-celio-dlua-480.webp 480w, /images/terapeuta-celio-dlua-720.webp 720w"
+                    sizes="(max-width: 768px) 80vw, 260px"
+                    width={480}
+                    height={855}
                     alt="Mestre Célio D'Lua ao lado do logo da Clínica Selene"
                     className="w-full h-full object-cover object-top"
                     loading="lazy"
+                    decoding="async"
                   />
                 </div>
                 <h3 className="text-xl font-bold text-[#fcf6ba] mb-1">Roscelio P. Silva</h3>

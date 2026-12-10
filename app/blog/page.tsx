@@ -3,6 +3,7 @@ import Header from '../components/Header'
 import Footer from '../components/Footer'
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/blog' },
   title: 'Blog | Clínica Selene',
   description: 'Conteúdos exclusivos sobre bem-estar, terapias integrativas e qualidade de vida.',
 }

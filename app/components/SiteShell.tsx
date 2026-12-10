@@ -30,10 +30,10 @@ export default function SiteShell({ children }: SiteShellProps) {
                 <span className="text-2xl">🌙</span>
               </div>
               <div>
-                <h1 className="text-2xl font-bold" 
+                <p className="text-2xl font-bold" 
                     style={{ fontFamily: 'Playfair Display, serif', color: '#D4AF37' }}>
                   Clínica Selene
-                </h1>
+                </p>
                 <p className="text-xs" style={{ color: '#6B4C9A', fontFamily: 'Open Sans, sans-serif' }}>
                   TERAPIAS INTEGRATIVAS
                 </p>

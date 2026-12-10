@@ -26,10 +26,10 @@ export default function Header({ tituloPagina = "Clínica Selene", variante = "p
               <span className="text-xl">🌙</span>
             </div>
             <div>
-              <h1 className="text-xl font-bold" 
+              <p className="text-xl font-bold" 
                   style={{ fontFamily: 'Playfair Display, serif', color: '#D4AF37' }}>
                 Clínica Selene
-              </h1>
+              </p>
               <p className="text-[10px]" style={{ color: '#6B4C9A', fontFamily: 'Open Sans, sans-serif' }}>
                 TERAPIAS INTEGRATIVAS
               </p>

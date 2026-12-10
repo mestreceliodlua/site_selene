@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import SiteShell from '../components/SiteShell'
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/politica-de-privacidade' },
   title: 'Política de Privacidade | Clínica Selene',
   description:
     'Conheça como a Clínica Selene coleta, utiliza e protege seus dados pessoais conforme a LGPD.',

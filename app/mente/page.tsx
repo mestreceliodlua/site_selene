@@ -3,6 +3,7 @@ import Header from '../components/Header'
 import Footer from '../components/Footer'
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/mente' },
   title: 'Cuidados com a Mente | Clínica Selene',
   description: 'Terapias mentais: Mentoria, Psicanálise, Hipnoterapia e Terapia Cognitivo-Comportamental.',
 }

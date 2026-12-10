@@ -155,7 +155,7 @@ export default function MentoriaPage() {
         <div className="min-h-[calc(100vh-400px)] bg-[#0a0e27] flex flex-col items-center justify-center text-center py-16 px-6">
           <div className="max-w-md">
             <div className="text-7xl mb-6">📋</div>
-            <h2 className="text-4xl font-bold mb-4" 
+            <h1 className="text-4xl font-bold mb-4" 
                 style={{ 
                   fontFamily: 'Playfair Display, serif',
                   background: 'linear-gradient(135deg, #fcf6ba 0%, #D4AF37 50%, #F4E8C1 100%)',
@@ -164,7 +164,7 @@ export default function MentoriaPage() {
                   backgroundClip: 'text'
                 }}>
               Mapeamento não encontrado
-            </h2>
+            </h1>
             <p className="mb-8 text-lg" style={{ color: '#E8E0F0', fontFamily: 'Open Sans, sans-serif' }}>
               Para gerar seu mapeamento comportamental completo, inicie a avaliação integrativa.
             </p>

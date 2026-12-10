@@ -1,6 +1,7 @@
 'use client'
 import React from 'react'
 import { FaWhatsapp, FaInstagram } from 'react-icons/fa'
+import ContadorAcessos from './ContadorAcessos'
 
 export default function Footer() {
   return (
@@ -97,6 +98,11 @@ export default function Footer() {
             Agendar pelo WhatsApp
           </a>
         </div>
+      </div>
+
+      {/* Contador de acessos */}
+      <div className="mt-6 flex justify-center">
+        <ContadorAcessos className="text-[#e3dbe8]/60 text-center" />
       </div>
 
       {/* Copyright */}

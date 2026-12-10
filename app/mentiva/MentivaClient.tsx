@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef } from 'react'
 import { useRouter } from 'next/navigation'
+import ContadorAcessos from '../../components/ContadorAcessos'
 
 export default function MentivaClient() {
   const router = useRouter()
@@ -234,6 +235,10 @@ const [falando, setFalando] = useState(false)
             </div>
           </div>
         )}
+      </div>
+
+      <div className="flex justify-center mt-10">
+        <ContadorAcessos className="text-[#6B4C9A]/70 text-center" />
       </div>
     </div>
   )

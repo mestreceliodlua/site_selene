@@ -124,12 +124,6 @@ export function PromocoesSection() {
             ✨ Agendar Agora
           </Link>
         </div>
-
-        {/* Footer bar */}
-        <div className="relative z-10 pt-4 border-t border-[#d4af37]/20 flex flex-col sm:flex-row justify-between items-center gap-2 text-xs text-[#e3dbe8]/70 text-center">
-          <span>📍 <strong className="text-white">Local:</strong> Rua Mário de Jesus Rodrigues, 38 — Jardim Maia, Guarulhos/SP — CEP 07115-360</span>
-          <span>✨ <strong className="text-white">Siga-nos:</strong> @ClinicaSelene</span>
-        </div>
       </div>
     </section>
   )

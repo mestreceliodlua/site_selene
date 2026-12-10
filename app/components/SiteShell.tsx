@@ -3,6 +3,7 @@
 import { ReactNode } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import ContadorAcessos from '../../components/ContadorAcessos';
 
 interface SiteShellProps {
   children: ReactNode;
@@ -139,6 +140,10 @@ export default function SiteShell({ children }: SiteShellProps) {
               </Link>
               </div>
             </div>
+          </div>
+
+          <div className="pb-4 flex justify-center">
+            <ContadorAcessos className="text-[#6B4C9A] text-center" />
           </div>
 
           <div className="pt-6 border-t text-center" 

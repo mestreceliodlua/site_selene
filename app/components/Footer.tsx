@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import ContadorAcessos from '../../components/ContadorAcessos'
 
 export default function Footer() {
   return (
@@ -62,6 +63,10 @@ export default function Footer() {
               </Link>
             </div>
           </div>
+        </div>
+
+        <div className="pb-4 flex justify-center">
+          <ContadorAcessos className="text-[#6B4C9A] text-center" />
         </div>
 
         <div className="pt-6 border-t text-center" 

@@ -98,8 +98,8 @@ export default function BlogPage() {
                 </div>
                 <div className="flex items-center gap-3 text-sm text-[#4a3b5c]">
                   <span>✉️</span>
-                  <a href="mailto:contato@clinicaselene.pt" className="hover:text-[#3d2352] transition">
-                    contato@clinicaselene.pt
+                  <a href="mailto:seleneclinicaterapeutica@gmail.com" className="hover:text-[#3d2352] transition break-all">
+                    seleneclinicaterapeutica@gmail.com
                   </a>
                 </div>
               </div>

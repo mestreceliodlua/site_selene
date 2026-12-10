@@ -11,7 +11,7 @@ interface HeaderProps {
 const NAV_ITEMS = [
   { href: '/',             label: 'Início' },
   { href: '/corpo-mente',  label: 'Corpo & Mente' },
-  { href: '/neuroeval',    label: 'Avaliação Neurológica' },
+  { href: '/neuroeval',    label: 'Avaliação Integrativa' },
   { href: '/contato',      label: 'Contato & Agendamento' },
 ]
 
@@ -40,7 +40,7 @@ export default function Header({
             <div className="relative w-12 h-12 md:w-14 md:h-14 rounded-full overflow-hidden border-2 border-[#d4af37] shadow-md shadow-[#3d2352]/30 flex-shrink-0">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/images/logo-selene-seal.png"
+                src="/images/logo-selene-seal.svg"
                 alt="Logo Clínica Selene"
                 width={56}
                 height={56}

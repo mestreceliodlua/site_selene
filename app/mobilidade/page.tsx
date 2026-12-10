@@ -4,24 +4,34 @@ import Footer from '../components/Footer'
 
 export const metadata: Metadata = {
   title: 'Mobilidade e Cura | Clínica Selene',
-  description: 'Terapias de mobilidade e cura corporal: Shiatsu, Quiropraxia, Reiki, Liberação Miofascial e Drenagem Linfática.',
+  description: 'Terapias de mobilidade e cura corporal: Massoterapia, Shiatsu, Quiropraxia, Reflexologia, Drenagem Linfática, Liberação Miofascial, Yoga e Abordagem Integrada.',
 }
 
 const TERAPIAS = [
   {
+    nome: 'Massoterapia',
+    desc: 'Aplicação de técnicas manuais terapêuticas para relaxamento muscular, alívio de tensões e recuperação corporal.',
+    beneficios: ['Reduz dores e rigidez muscular', 'Melhora a circulação local', 'Diminui o estresse físico', 'Acelera a recuperação após treinos ou rotinas intensas'],
+  },
+  {
     nome: 'Shiatsu',
-    desc: 'Técnica de pressão nos meridianos do corpo para restaurar o equilíbrio energético e aliviar tensões.',
-    beneficios: ['Alívio de dores musculares', 'Redução de stress', 'Melhora da circulação energética'],
+    desc: 'Técnica oriental de pressão com dedos, palmas e alongamentos ao longo dos meridianos e pontos de tensão do corpo.',
+    beneficios: ['Alivia rigidez muscular', 'Reduz estresse e fadiga', 'Melhora a circulação', 'Promove relaxamento profundo'],
   },
   {
     nome: 'Quiropraxia',
-    desc: 'Ajustes vertebrais precisos para realinhar a coluna e liberar o sistema nervoso de interferências.',
-    beneficios: ['Alívio de dores nas costas', 'Melhora da postura', 'Redução de cefaleias'],
+    desc: 'Ajustes articulares e manobras focadas no alinhamento biomecânico, na mobilidade articular e na função neuromuscular.',
+    beneficios: ['Melhora a amplitude de movimento', 'Reduz sobrecargas posturais', 'Alivia desconfortos na coluna e articulações'],
   },
   {
-    nome: 'Reiki',
-    desc: 'Canalização de energia universal para promover cura física, emocional e espiritual profunda.',
-    beneficios: ['Equilíbrio energético', 'Redução de ansiedade', 'Bem-estar geral'],
+    nome: 'Reflexologia',
+    desc: 'Estimulação de pontos reflexos (especialmente nos pés e mãos) associados a sistemas e órgãos do corpo.',
+    beneficios: ['Favorece o relaxamento profundo', 'Alivia tensões acumuladas', 'Estimula a circulação', 'Auxilia no equilíbrio geral do organismo'],
+  },
+  {
+    nome: 'Drenagem Linfática',
+    desc: 'Manobras rítmicas, suaves e direcionadas para estimular o sistema linfático e a eliminação de líquidos retidos.',
+    beneficios: ['Diminui inchaços e sensação de peso corporal', 'Melhora a circulação periférica', 'Favorece a recuperação pós-esforço ou pós-procedimento'],
   },
   {
     nome: 'Liberação Miofascial',
@@ -29,9 +39,19 @@ const TERAPIAS = [
     beneficios: ['Aumento de mobilidade', 'Redução de dor crônica', 'Melhora do desempenho físico'],
   },
   {
-    nome: 'Drenagem Linfática',
-    desc: 'Massagem suave que ativa o sistema linfático, reduz edemas e melhora a imunidade.',
-    beneficios: ['Redução de inchaço', 'Detoxificação', 'Melhora da imunidade'],
+    nome: 'Reiki',
+    desc: 'Canalização de energia universal para promover cura física, emocional e espiritual profunda.',
+    beneficios: ['Equilíbrio energético', 'Redução de ansiedade', 'Bem-estar geral'],
+  },
+  {
+    nome: 'Yoga',
+    desc: 'Prática integrativa que combina posturas corporais, controle respiratório e atenção plena adaptados à condição do praticante.',
+    beneficios: ['Aumenta mobilidade, flexibilidade e estabilidade corporal', 'Reduz a ansiedade', 'Melhora o foco e o equilíbrio emocional'],
+  },
+  {
+    nome: 'Abordagem Integrada',
+    desc: 'Avaliação individualizada com aplicação combinada de diferentes técnicas (corporais, energéticas, movimento e mentoria) de acordo com o quadro e a evolução de cada cliente.',
+    beneficios: ['Personalização real do atendimento', 'Resposta mais completa para dores ou sobrecargas multifatoriais', 'Plano ajustado fase a fase'],
   },
 ]
 

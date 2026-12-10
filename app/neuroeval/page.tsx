@@ -4,6 +4,46 @@ import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import SiteShell from '../components/SiteShell';
 
+type CampoPerfil = 'queixa' | 'tempo' | 'historico' | 'sono' | 'estresse' | 'atividade' | 'objetivo';
+
+const PERFIL_PERGUNTAS: { id: CampoPerfil; titulo: string; opcoes: string[] }[] = [
+  {
+    id: 'queixa',
+    titulo: 'Qual é a sua queixa principal?',
+    opcoes: ['Dor ou tensão física', 'Ansiedade / emocional', 'Mentoria / direção de vida', 'Desempenho / performance'],
+  },
+  {
+    id: 'tempo',
+    titulo: 'Há quanto tempo essa queixa ocorre?',
+    opcoes: ['Até 1 mês', '1 a 6 meses', '6 a 12 meses', 'Mais de 1 ano'],
+  },
+  {
+    id: 'historico',
+    titulo: 'Histórico de dores, lesões ou sobrecarga recente:',
+    opcoes: ['Não', 'Dor leve ou esporádica', 'Dor recorrente', 'Lesão recente', 'Sobrecarga por treino/trabalho'],
+  },
+  {
+    id: 'sono',
+    titulo: 'Como está a qualidade do seu sono?',
+    opcoes: ['Boa', 'Regular', 'Ruim'],
+  },
+  {
+    id: 'estresse',
+    titulo: 'Como está seu nível atual de estresse?',
+    opcoes: ['Baixo', 'Moderado', 'Alto'],
+  },
+  {
+    id: 'atividade',
+    titulo: 'Você pratica atividade física regularmente?',
+    opcoes: ['Sim, 1 a 2x por semana', 'Sim, 3 a 4x por semana', 'Sim, 5x ou mais', 'Não'],
+  },
+  {
+    id: 'objetivo',
+    titulo: 'Qual é o seu objetivo imediato?',
+    opcoes: ['Alívio pontual (sessão única)', 'Acompanhamento contínuo (pacote)', 'Ainda não sei'],
+  },
+]
+
 const blocos: { id: string; categoria?: string; perguntas: { id: string; texto: string; opcoes: any[] }[] }[] = [
   {
     id: 'temperamentos',
@@ -292,6 +332,11 @@ function formatarWhatsApp(valor: string): string {
 export default function NeuroEvalPage() {
   const router = useRouter();
   const [etapaLGPD, setEtapaLGPD] = useState(false);
+  const [etapaPerfil, setEtapaPerfil] = useState(false);
+  const [perfil, setPerfil] = useState<Record<CampoPerfil, string>>({
+    queixa: '', tempo: '', historico: '', sono: '', estresse: '', atividade: '', objetivo: '',
+  });
+  const [observacoes, setObservacoes] = useState('');
   const [respostas, setRespostas] = useState<Record<string, any>>({});
   const [indicePergunta, setIndicePergunta] = useState(0);
   const [perguntasEmbaralhadas, setPerguntasEmbaralhadas] = useState<typeof blocos>([]);
@@ -307,18 +352,6 @@ export default function NeuroEvalPage() {
       ...b,
       perguntas: shuffleArray(b.perguntas)
     })));
-  }, []);
-
-  useEffect(() => {
-    const salvos = localStorage.getItem('dadosPacienteSelene');
-    if (salvos) {
-      const d = JSON.parse(salvos);
-      setNome(d.nome || '');
-      setDataNasc(d.dataNascimento || '');
-      setIdade(d.idade || '');
-      setWhatsapp(d.whatsapp || '');
-      setConsentimento(true);
-    }
   }, []);
 
   useEffect(() => {
@@ -343,6 +376,15 @@ export default function NeuroEvalPage() {
       dataAvaliacao: new Date().toLocaleDateString('pt-BR')
     }));
     setEtapaLGPD(true);
+    setEtapaPerfil(false);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const perfilCompleto = PERFIL_PERGUNTAS.every(p => perfil[p.id]);
+
+  const continuarPerfil = () => {
+    localStorage.setItem('perfilInicialSelene', JSON.stringify({ ...perfil, observacoes }));
+    setEtapaPerfil(true);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -436,6 +478,12 @@ export default function NeuroEvalPage() {
     }
 
     const dadosPaciente = JSON.parse(localStorage.getItem('dadosPacienteSelene') || '{}');
+    const perfilSalvo = JSON.parse(localStorage.getItem('perfilInicialSelene') || '{}');
+    const perfilInicial = {
+      ...perfil,
+      ...perfilSalvo,
+      observacoes: observacoes || perfilSalvo.observacoes || '',
+    };
 
     const mapeamentoTexto = `
 MAPEAMENTO COMPORTAMENTAL E EMOCIONAL
@@ -446,6 +494,16 @@ DADOS DO PACIENTE:
 - Idade: ${dadosPaciente.idade || 'Não informada'} anos
 - Data de nascimento: ${dadosPaciente.dataNascimento || 'Não informada'}
 - Data da avaliação: ${dadosPaciente.dataAvaliacao || new Date().toLocaleDateString('pt-BR')}
+
+PERFIL INICIAL (ANAMNESE):
+- Queixa principal: ${perfilInicial.queixa || 'Não informado'}
+- Tempo da queixa: ${perfilInicial.tempo || 'Não informado'}
+- Histórico de dores/lesões/sobrecarga: ${perfilInicial.historico || 'Não informado'}
+- Qualidade do sono: ${perfilInicial.sono || 'Não informado'}
+- Nível de estresse: ${perfilInicial.estresse || 'Não informado'}
+- Atividade física: ${perfilInicial.atividade || 'Não informado'}
+- Objetivo imediato: ${perfilInicial.objetivo || 'Não informado'}
+- Observações: ${perfilInicial.observacoes || 'Nenhuma'}
 
 PERFIL TEMPERAMENTAL:
 - Predominante: ${dominante.toUpperCase()} (${tempPerc[dominante]}%)
@@ -472,6 +530,7 @@ ${cruzamento.length > 0 ? cruzamento.join('\n') : 'Nenhum alerta de cruzamento i
     `.trim();
 
     localStorage.setItem('neuroAvaliacao', JSON.stringify({
+      perfilInicial,
       temperamentos: temp,
       temperamentosPerc: tempPerc,
       dominante,
@@ -576,8 +635,78 @@ ${cruzamento.length > 0 ? cruzamento.join('\n') : 'Nenhum alerta de cruzamento i
             </div>
           )}
 
+          {/* PERFIL INICIAL — anamnese rápida */}
+          {etapaLGPD && !etapaPerfil && (
+            <div>
+              <h1 className="text-5xl font-bold mb-3 text-center"
+                  style={{
+                    fontFamily: 'Playfair Display, serif',
+                    background: 'linear-gradient(135deg, #fcf6ba 0%, #D4AF37 50%, #F4E8C1 100%)',
+                    WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text'
+                  }}>
+                Perfil Inicial
+              </h1>
+              <p className="text-center text-sm mb-8"
+                 style={{ color: '#E8E0F0', fontFamily: 'Open Sans, sans-serif' }}>
+                Responda rápido para personalizarmos sua avaliação
+              </p>
+
+              <div className="rounded-2xl p-6 md:p-8 shadow-2xl border-l-4"
+                   style={{ backgroundColor: '#2a153b', borderLeftColor: '#D4AF37', boxShadow: '0 10px 40px rgba(74,26,107,0.3)' }}>
+                <div className="space-y-6">
+                  {PERFIL_PERGUNTAS.map((p) => (
+                    <div key={p.id}>
+                      <p className="text-sm font-semibold mb-2" style={{ color: '#E8E0F0', fontFamily: 'Open Sans, sans-serif' }}>
+                        {p.titulo} <span style={{ color: '#D4AF37' }}>*</span>
+                      </p>
+                      <div className="flex flex-wrap gap-2">
+                        {p.opcoes.map((opcao) => {
+                          const selecionado = perfil[p.id] === opcao;
+                          return (
+                            <button
+                              key={opcao}
+                              type="button"
+                              onClick={() => setPerfil(prev => ({ ...prev, [p.id]: opcao }))}
+                              className="px-4 py-2.5 rounded-full border-2 text-sm transition-all hover:scale-[1.02]"
+                              style={{
+                                backgroundColor: selecionado ? '#D4AF37' : '#0a0e27',
+                                borderColor: selecionado ? '#D4AF37' : '#6B4C9A',
+                                color: selecionado ? '#0a0e27' : '#E8E0F0',
+                                fontFamily: 'Open Sans, sans-serif',
+                                fontWeight: selecionado ? '700' : '400',
+                              }}
+                            >
+                              {opcao}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="mt-8 flex flex-col sm:flex-row justify-between items-center gap-3">
+                  <button onClick={() => setEtapaLGPD(false)}
+                    className="px-6 py-3 rounded-lg border-2 transition-all hover:scale-105"
+                    style={{ borderColor: '#6B4C9A', color: '#E8E0F0', backgroundColor: 'transparent', fontFamily: 'Open Sans, sans-serif' }}>
+                    ← Voltar
+                  </button>
+                  <button onClick={continuarPerfil} disabled={!perfilCompleto}
+                    className="w-full sm:w-auto px-8 py-3 rounded-lg font-semibold transition-all hover:scale-105 disabled:opacity-50 disabled:hover:scale-100 disabled:cursor-not-allowed"
+                    style={{ backgroundColor: '#D4AF37', color: '#0a0e27', fontFamily: 'Open Sans, sans-serif', boxShadow: '0 4px 20px rgba(212,175,55,0.4)' }}>
+                    Continuar para o questionário →
+                  </button>
+                </div>
+              </div>
+
+              <p className="text-xs text-center mt-6 italic" style={{ color: '#6B4C9A', fontFamily: 'Open Sans, sans-serif' }}>
+                ⚠️ Esta ferramenta é de psicoeducação e triagem. Não substitui avaliação clínica profissional.
+              </p>
+            </div>
+          )}
+
           {/* QUESTIONÁRIO — 47 perguntas, sem títulos de módulo */}
-          {etapaLGPD && (
+          {etapaLGPD && etapaPerfil && (
             <div>
               <h1 className="text-5xl font-bold mb-3 text-center"
                   style={{
@@ -625,6 +754,23 @@ ${cruzamento.length > 0 ? cruzamento.join('\n') : 'Nenhum alerta de cruzamento i
                     );
                   })}
                 </div>
+
+                {ultimaPergunta && (
+                  <div className="mt-8">
+                    <label htmlFor="nv-obs" className="block text-sm font-semibold mb-1" style={{ color: '#E8E0F0', fontFamily: 'Open Sans, sans-serif' }}>
+                      Observações (opcional)
+                    </label>
+                    <textarea
+                      id="nv-obs"
+                      rows={3}
+                      value={observacoes}
+                      onChange={e => setObservacoes(e.target.value)}
+                      placeholder="Algo que gostaria de acrescentar antes de falar conosco?"
+                      className={`${inputCls} resize-none`}
+                      style={{ backgroundColor: '#0a0e27' }}
+                    />
+                  </div>
+                )}
 
                 <div className="mt-10 flex justify-between items-center">
                   {indicePergunta > 0 && (

@@ -1,9 +1,9 @@
 import Link from 'next/link'
 
 const COMBOS = [
-  { nome: 'Plano Equilíbrio',  sessoes: 2, total: 160, cada: 80  },
-  { nome: 'Plano Vitalidade',  sessoes: 4, total: 300, cada: 75  },
-  { nome: 'Plano Renovação',   sessoes: 8, total: 560, cada: 70  },
+  { nome: 'Plano Equilíbrio',  sessoes: 2, total: 180, cada: 90, economia: 20,  destaque: false },
+  { nome: 'Plano Vitalidade',  sessoes: 4, total: 340, cada: 85, economia: 60,  destaque: true  },
+  { nome: 'Plano Renovação',   sessoes: 8, total: 640, cada: 80, economia: 160, destaque: false },
 ]
 
 export function PromocoesSection() {
@@ -28,7 +28,7 @@ export function PromocoesSection() {
             ✨ Promoção Especial para Novos Clientes ✨
           </p>
           <h2 id="promo-heading" className="text-2xl md:text-4xl font-serif text-[#fcf6ba] mb-3">
-            Tabela de Terapias e Combos
+            Investimento em Você
           </h2>
           <div className="w-24 h-1 mx-auto rounded-full"
             style={{ background: 'linear-gradient(90deg, #bf953f, #fcf6ba, #aa771c)' }} />
@@ -38,10 +38,13 @@ export function PromocoesSection() {
         <div className="relative z-10 rounded-2xl border border-[#d4af37]/40 p-6 text-center mb-6"
           style={{ background: 'rgba(26,12,38,0.70)' }}>
           <h3 className="text-base md:text-lg font-serif text-[#fcf6ba] font-bold uppercase mb-1">
-            Sessão Única &mdash; 60 min
+            Sessão Única &mdash; 50 min
           </h3>
           <p className="text-3xl md:text-4xl font-extrabold text-[#d4af37] my-2">
             R$&nbsp;100,00
+            <span className="ml-2 text-sm font-normal text-[#e3dbe8]/50 line-through align-middle">
+              R$&nbsp;150,00
+            </span>
           </p>
           <p className="text-xs md:text-sm text-[#e3dbe8]/80 leading-relaxed">
             Massoterapia &bull; Drenagem Linfática &bull; Shiatsu com Quiropraxia &bull; Reiki
@@ -51,22 +54,37 @@ export function PromocoesSection() {
         {/* Combos */}
         <div className="relative z-10 mb-6">
           <h3 className="text-center font-serif text-[#fcf6ba] text-base font-semibold mb-1">
-            Combos Promocionais
+            Pacotes Promocionais
           </h3>
-          <p className="text-center text-xs text-[#e3dbe8]/60 mb-4">Para pacotes de 2 ou mais sessões</p>
+          <p className="text-center text-xs text-[#e3dbe8]/60 mb-4">
+            Desconto progressivo sobre o valor avulso de R$&nbsp;100,00
+          </p>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            {COMBOS.map(({ nome, sessoes, total, cada }) => (
+            {COMBOS.map(({ nome, sessoes, total, cada, economia, destaque }) => (
               <div key={nome}
-                className="rounded-xl border border-[#d4af37]/25 p-4 text-center transition-all hover:border-[#d4af37]/60 hover:-translate-y-0.5"
+                className={`relative rounded-xl border p-4 text-center transition-all hover:-translate-y-0.5 ${
+                  destaque
+                    ? 'border-[#d4af37] shadow-lg shadow-[#d4af37]/10'
+                    : 'border-[#d4af37]/25 hover:border-[#d4af37]/60'
+                }`}
                 style={{ background: 'rgba(26,12,38,0.50)' }}>
+                {destaque && (
+                  <span className="absolute -top-2.5 left-1/2 -translate-x-1/2 px-2.5 py-0.5 rounded-full text-[9px] font-bold uppercase tracking-wide text-[#2a153b] whitespace-nowrap"
+                    style={{ background: 'linear-gradient(135deg, #bf953f, #fcf6ba)' }}>
+                    Mais vendido
+                  </span>
+                )}
                 <p className="font-bold text-[#fcf6ba] text-sm">{nome}</p>
                 <p className="text-xs text-[#e3dbe8]/60 mb-2">({sessoes} Sessões)</p>
                 <p className="text-xl font-extrabold text-[#d4af37]">
                   R$&nbsp;{total.toLocaleString('pt-BR')},00
                 </p>
                 <p className="text-[11px] text-[#e3dbe8]/55 mt-1">
-                  Apenas R$&nbsp;{cada},00 cada
+                  R$&nbsp;{cada},00 por sessão
+                </p>
+                <p className="text-[11px] text-[#22c55e] mt-1">
+                  Economia de R$&nbsp;{economia},00
                 </p>
               </div>
             ))}
@@ -77,15 +95,23 @@ export function PromocoesSection() {
         <div className="relative z-10 rounded-2xl border border-[#d4af37]/40 p-5 text-center mb-8"
           style={{ background: 'rgba(26,12,38,0.70)' }}>
           <h3 className="text-base font-serif text-[#fcf6ba] font-bold mb-0.5">
-            Terapia Integrativa do Movimento <abbr title="Terapia Integrativa do Movimento">(T.I.M.)</abbr>
+            T.I.M. — Terapia Integrativa do Movimento
           </h3>
-          <p className="text-xs text-[#e3dbe8]/60 mb-2">Sessão de 60 min</p>
-          <p className="text-3xl font-extrabold text-[#d4af37]">R$&nbsp;70,00</p>
+          <p className="text-xs text-[#fcf6ba]/80 font-semibold mb-2">
+            (Atendimento &amp; Mentoria)
+          </p>
+          <p className="text-xs text-[#e3dbe8]/60 mb-2">
+            Sessão de 50 min com Mestre Célio D&apos;Lua
+          </p>
+          <p className="text-3xl font-extrabold text-[#d4af37]">R$&nbsp;100,00</p>
+          <p className="text-xs text-[#e3dbe8]/70 mt-2 leading-relaxed">
+            Psicanálise &bull; T.C.C. &bull; Hipnose Clínica &bull; mentoria prática para vida, trabalho e relacionamentos
+          </p>
         </div>
 
         {/* Disclaimer */}
         <p className="relative z-10 text-center text-[10px] text-[#e3dbe8]/50 mb-4">
-          * Promoções válidas para novos clientes. Consulte disponibilidade de agenda.
+          * Valores promocionais para novos clientes. Consulte disponibilidade de agenda.
         </p>
 
         {/* CTA */}
@@ -101,7 +127,7 @@ export function PromocoesSection() {
 
         {/* Footer bar */}
         <div className="relative z-10 pt-4 border-t border-[#d4af37]/20 flex flex-col sm:flex-row justify-between items-center gap-2 text-xs text-[#e3dbe8]/70 text-center">
-          <span>📍 <strong className="text-white">Local:</strong> Jardim Maia — Guarulhos — SP — Brasil</span>
+          <span>📍 <strong className="text-white">Local:</strong> Rua Mário de Jesus Rodrigues, 38 — Jardim Maia, Guarulhos/SP — CEP 07115-360</span>
           <span>✨ <strong className="text-white">Siga-nos:</strong> @ClinicaSelene</span>
         </div>
       </div>

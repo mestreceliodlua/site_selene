@@ -4,8 +4,10 @@ import { PromocoesSection } from '../components/PromocoesSection'
 
 /* ── Dados de terapias ─────────────────────────────────────── */
 const MOBILIDADE = [
+  { titulo: 'Massoterapia',     desc: 'Técnicas manuais para relaxamento muscular, alívio de tensões e recuperação corporal.', icon: MassoterapiaIcon },
   { titulo: 'Shiatsu',          desc: 'Pressão nos pontos de energia para alívio de tensões e equilíbrio dos meridianos.', icon: ShiatsuIcon },
   { titulo: 'Quiropraxia',      desc: 'Ajuste e alinhamento articular da coluna para liberdade de movimento.',             icon: QuiroIcon },
+  { titulo: 'Reflexologia',     desc: 'Estímulo de pontos reflexos nos pés e mãos para relaxamento e equilíbrio do organismo.', icon: ReflexologiaIcon },
   { titulo: 'Lib. Miofascial',  desc: 'Descompressão dos tecidos musculares profundos e libertação de tensões.',           icon: MioIcon },
   { titulo: 'Drenagem Linfática',desc:'Estímulo do sistema linfático e eliminação de toxinas e edemas.',                  icon: DrenagemIcon },
 ]
@@ -19,7 +21,7 @@ const MENTE = [
 /* ── Depoimentos ────────────────────────────────────────────── */
 const DEPOIMENTOS = [
   { nome: 'Maria S.',       estrelas: 5, texto: 'A Clínica Selene transformou minha vida! O Shiatsu me ajudou a aliviar dores crônicas que tinha há anos. Atendimento impecável!' },
-  { nome: 'João P.',        estrelas: 5, texto: 'Fiz a Avaliação Neurológica e foi incrível como conseguiram entender minhas necessidades. A Quiropraxia mudou minha postura!' },
+  { nome: 'João P.',        estrelas: 5, texto: 'Fiz a Avaliação Integrativa e foi incrível como conseguiram entender minhas necessidades. A Quiropraxia mudou minha postura!' },
   { nome: 'Ana Carolina M.',estrelas: 5, texto: 'Ambiente acolhedor e profissionais extremamente qualificados. A Hipnoterapia me ajudou a superar a ansiedade. Recomendo!' },
   { nome: 'Roberto L.',     estrelas: 5, texto: 'Experimentei a Drenagem Linfática e foi revigorante. Já saí me sentindo mais leve. Com certeza voltarei!' },
   { nome: 'Fernanda K.',    estrelas: 5, texto: 'A Mentoria/Psicanálise na Clínica Selene me deu clareza em momentos difíceis. Sou grata pelo cuidado e dedicação!' },
@@ -28,7 +30,7 @@ const DEPOIMENTOS = [
 
 export default function HomePage() {
   return (
-    <div className="min-h-screen bg-selene-gradient flex flex-col">
+    <div className="min-h-screen bg-selene-gradient flex flex-col overflow-x-hidden">
       <Header variante="escuro" />
 
       {/* ── Hero ─────────────────────────────────────────────── */}
@@ -44,7 +46,7 @@ export default function HomePage() {
 
         <div className="container mx-auto max-w-4xl text-center relative z-10">
           <p className="text-[#fcf6ba] text-xs font-bold tracking-widest uppercase mb-4">
-            Jardim Maia — Guarulhos-SP — Brasil
+            Rua Mário de Jesus Rodrigues, 38 — Jardim Maia, Guarulhos/SP
           </p>
           <h1 className="text-5xl md:text-7xl font-serif mb-6"
             style={{ background: 'linear-gradient(135deg, #fcf6ba 0%, #D4AF37 40%, #F4E8C1 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}>
@@ -53,8 +55,13 @@ export default function HomePage() {
           <p className="text-xl md:text-2xl text-[#E8E0F0] mb-3 font-serif italic">
             Bem-vindo à sua jornada de equilíbrio e renovação
           </p>
-          <p className="text-[#c8b6d6] mb-10 max-w-xl mx-auto text-sm">
+          <p className="text-[#c8b6d6] mb-3 max-w-xl mx-auto text-sm">
             Terapias integrativas para corpo e mente — cuidando de quem você é, de dentro para fora.
+          </p>
+          <p className="text-[#c8b6d6]/90 mb-10 max-w-2xl mx-auto text-xs leading-relaxed">
+            Fundada em 2023 em Guarulhos/SP, a Clínica Selene oferece atendimento integrativo aberto ao público geral
+            — alunos e não-alunos —, unindo reabilitação corporal, equilíbrio emocional e desenvolvimento pessoal,
+            com aplicação combinada de métodos conforme a necessidade de cada cliente.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a href="/contato"
@@ -134,10 +141,45 @@ export default function HomePage() {
               Agendar Minha Sessão
             </a>
             <p className="mt-3 text-xs text-[#4a3b5c]/80">
-              Jardim Maia — Guarulhos-SP — (11) 91590-9002
+              Rua Mário de Jesus Rodrigues, 38 — Jardim Maia — (11) 91590-9002
             </p>
           </div>
         </div>
+
+        {/* ── Quem conduz ──────────────────────────────────── */}
+        <section className="container mx-auto px-6 py-12 max-w-5xl">
+          <div className="glass-card rounded-3xl p-6 md:p-8 shadow-xl grid md:grid-cols-2 gap-8 items-center">
+            <div className="mx-auto w-full max-w-[280px] aspect-[3/4] rounded-2xl overflow-hidden border-2 border-[#d4af37]/50 shadow-lg">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/images/terapeuta-celio-dlua.jpg"
+                alt="Mestre Célio D'Lua na Clínica Selene"
+                className="w-full h-full object-cover object-top"
+                loading="lazy"
+              />
+            </div>
+            <div>
+              <p className="text-xs uppercase tracking-widest text-[#6B4C9A] font-semibold mb-2">
+                Quem conduz
+              </p>
+              <h2 className="text-3xl font-serif text-[#2a153b] font-bold mb-3">
+                Mestre Célio D&apos;Lua
+              </h2>
+              <p className="text-sm text-[#4a3b5c] leading-relaxed mb-4">
+                <strong>Roscelio Pereira Silva</strong> — Educador Físico, Terapeuta Holístico (IBRATH),
+                Psicanalista (CBPC), especialista em Medicina Chinesa e Acupuntura, Neuropsicologia e
+                criador do método <strong>Terapia Integrativa do Movimento (T.I.M.)</strong>.
+              </p>
+              <a
+                href="/contato"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-bold text-[#2a153b] shadow-md hover:shadow-lg transition-all hover:scale-105"
+                style={{ background: 'linear-gradient(135deg, #bf953f 0%, #fcf6ba 40%, #b38728 100%)' }}
+              >
+                Conhecer a clínica
+              </a>
+            </div>
+          </div>
+        </section>
 
         {/* ── Depoimentos ──────────────────────────────────── */}
         <section className="mt-4 py-16 px-6"
@@ -233,6 +275,25 @@ function DrenagemIcon({ className }: { className?: string }) {
     <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
       <path d="M12 2c-4 4-6 8-2 11s9 1 9-4-4-9-7-7z" />
       <path d="M12 13v9" />
+    </svg>
+  )
+}
+function MassoterapiaIcon({ className }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+      <path d="M4 14c2-3 5-4 8-4s6 1 8 4" />
+      <path d="M6 17c1.5-2 3.5-3 6-3s4.5 1 6 3" />
+      <circle cx="8" cy="6" r="2" />
+      <circle cx="16" cy="6" r="2" />
+    </svg>
+  )
+}
+function ReflexologiaIcon({ className }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+      <path d="M9 21c-2 0-3-2-3-4 0-1.5.5-2.5.5-4C6.5 10 5 8 5 6c0-2 1.5-4 4-4 2 0 3 1.5 3 3 0 1-1 2-1 3 0 2 2 3 3 5 1 2 1 4 .5 5-.5 1.5-2 3-5.5 3z" />
+      <circle cx="9" cy="7" r="1" />
+      <circle cx="12" cy="12" r="1" />
     </svg>
   )
 }

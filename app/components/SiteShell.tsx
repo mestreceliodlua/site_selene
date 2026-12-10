@@ -104,7 +104,13 @@ export default function SiteShell({ children }: SiteShellProps) {
                 Contato
               </h3>
               <p className="text-sm mb-2" style={{ color: '#E8E0F0', fontFamily: 'Open Sans, sans-serif' }}>
-                📍 Jardim Maia — Guarulhos-SP — Brasil
+                📍 Rua Mário de Jesus Rodrigues, 38 — Jardim Maia, Guarulhos/SP — CEP 07115-360
+              </p>
+              <p className="text-sm mb-2" style={{ color: '#E8E0F0', fontFamily: 'Open Sans, sans-serif' }}>
+                ✉️ seleneclinicaterapeutica@gmail.com
+              </p>
+              <p className="text-xs mb-2" style={{ color: '#6B4C9A', fontFamily: 'Open Sans, sans-serif' }}>
+                🕐 Seg a Sex: 09h00–19h00 · Sáb, Dom e feriados: sob agendamento
               </p>
               <a href="https://wa.me/5511915909002" 
                  target="_blank" 

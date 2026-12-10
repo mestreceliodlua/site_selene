@@ -5,8 +5,8 @@ import { Inter } from 'next/font/google';
 const inter = Inter({ subsets: ['latin'] });
 
 export const metadata: Metadata = {
-  title: 'Clínica Selene',
-  description: 'Plataforma NeuroEval & Mentiva',
+  title: 'Clínica Selene — Terapias Integrativas em Guarulhos/SP',
+  description: 'Clínica Selene: atendimento integrativo desde 2023 em Guarulhos/SP, unindo reabilitação corporal, equilíbrio emocional e desenvolvimento pessoal.',
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

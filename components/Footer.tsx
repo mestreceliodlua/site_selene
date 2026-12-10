@@ -13,7 +13,7 @@ export default function Footer() {
             <div className="relative w-14 h-14 rounded-full overflow-hidden border border-[#d4af37] flex-shrink-0">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/images/logo-selene-seal.png"
+                src="/images/logo-selene-seal.svg"
                 alt="Clínica Selene"
                 width={56}
                 height={56}
@@ -46,7 +46,7 @@ export default function Footer() {
           <h4 className="font-serif text-[#d4af37] font-semibold text-base mb-3">Atendimento</h4>
           <p className="flex items-center justify-center md:justify-start gap-2">
             <span aria-hidden="true">📍</span>
-            <span><strong className="text-white">Local:</strong> Jardim Maia — Guarulhos — São Paulo — Brasil</span>
+            <span><strong className="text-white">Local:</strong> Rua Mário de Jesus Rodrigues, 38 — Jardim Maia, Guarulhos/SP — CEP 07115-360</span>
           </p>
           <p className="flex items-center justify-center md:justify-start gap-2">
             <FaWhatsapp className="text-green-400 flex-shrink-0" aria-hidden="true" />
@@ -57,9 +57,9 @@ export default function Footer() {
           </p>
           <p className="flex items-center justify-center md:justify-start gap-2">
             <span aria-hidden="true">✉️</span>
-            <a href="mailto:contato@clinicaselene.pt"
-              className="text-[#fcf6ba]/80 hover:text-[#fcf6ba] transition text-xs">
-              contato@clinicaselene.pt
+            <a href="mailto:seleneclinicaterapeutica@gmail.com"
+              className="text-[#fcf6ba]/80 hover:text-[#fcf6ba] transition text-xs break-all">
+              seleneclinicaterapeutica@gmail.com
             </a>
           </p>
           <p className="flex items-center justify-center md:justify-start gap-2">
@@ -71,7 +71,7 @@ export default function Footer() {
           </p>
           <p className="flex items-center justify-center md:justify-start gap-2">
             <span aria-hidden="true">🕐</span>
-            <span className="text-xs text-[#e3dbe8]/70">Seg – Sex: 9h–19h &nbsp;|&nbsp; Sáb: 9h–13h</span>
+            <span className="text-xs text-[#e3dbe8]/70">Seg – Sex: 09h00–19h00 &nbsp;|&nbsp; Sáb, Dom e feriados: sob agendamento</span>
           </p>
         </div>
 

@@ -5,8 +5,10 @@ import Footer from '../components/Footer'
 
 const SERVICOS = [
   'Shiatsu', 'Quiropraxia', 'Reiki', 'Liberação Miofascial',
-  'Drenagem Linfática', 'Mentoria / Psicanálise',
-  'Terapia Cognitivo-Comportamental', 'Hipnoterapia', 'Avaliação Neurológica',
+  'Drenagem Linfática', 'Massoterapia', 'Reflexologia', 'Yoga',
+  'Abordagem Integrada', 'T.I.M. — Terapia Integrativa do Movimento (Atendimento & Mentoria)',
+  'Mentoria / Psicanálise', 'Terapia Cognitivo-Comportamental', 'Hipnoterapia',
+  'Avaliação Integrativa',
 ]
 
 type Tab = 'agendar' | 'contato' | 'whatsapp'
@@ -171,11 +173,11 @@ export default function AgendamentoPage() {
                     <div className="bg-gradient-to-br from-[#E8E0F0]/60 to-[#F5F0FA]/60 border-2 border-[#D4AF37]/40 rounded-xl p-6">
                       <h3 className="text-lg font-bold text-[#3d2352] mb-4">📍 Localização</h3>
                       <p className="text-[#6B4C9A] text-sm font-semibold mb-1">Endereço:</p>
-                      <p className="text-[#2D2D2D] text-sm">Guarulhos — SP, Brasil</p>
-                      <p className="text-[#2D2D2D] text-sm">Jardim Maia — Guarulhos — SP</p>
+                      <p className="text-[#2D2D2D] text-sm">Rua Mário de Jesus Rodrigues, 38</p>
+                      <p className="text-[#2D2D2D] text-sm">Jardim Maia — Guarulhos/SP — CEP 07115-360</p>
                       <p className="text-[#6B4C9A] text-sm font-semibold mt-4 mb-1">Atendimento:</p>
-                      <p className="text-[#2D2D2D] text-sm">Segunda a Sexta: 9h – 19h</p>
-                      <p className="text-[#2D2D2D] text-sm">Sábado: 9h – 13h</p>
+                      <p className="text-[#2D2D2D] text-sm">Segunda a Sexta: 09h00 às 19h00</p>
+                      <p className="text-[#2D2D2D] text-sm">Sábado, Domingo e Feriados: sob agendamento</p>
                     </div>
                     <div className="bg-gradient-to-br from-[#E8E0F0]/60 to-[#F5F0FA]/60 border-2 border-[#D4AF37]/40 rounded-xl p-6">
                       <h3 className="text-lg font-bold text-[#3d2352] mb-4">📱 Canais de Atendimento</h3>
@@ -183,8 +185,8 @@ export default function AgendamentoPage() {
                       <a href="https://wa.me/5511915909002" target="_blank" rel="noopener noreferrer"
                         className="text-[#b38728] font-bold hover:underline">(11) 91590-9002</a>
                       <p className="text-[#6B4C9A] text-sm font-semibold mt-4 mb-1">E-mail:</p>
-                      <a href="mailto:contato@clinicaselene.pt"
-                        className="text-[#b38728] text-sm hover:underline">contato@clinicaselene.pt</a>
+                      <a href="mailto:seleneclinicaterapeutica@gmail.com"
+                        className="text-[#b38728] text-sm hover:underline break-all">seleneclinicaterapeutica@gmail.com</a>
                       <p className="text-[#6B4C9A] text-sm font-semibold mt-4 mb-1">Instagram:</p>
                       <p className="text-[#2D2D2D] text-sm">@ClinicaSelene</p>
                     </div>

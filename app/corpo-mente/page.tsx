@@ -79,6 +79,11 @@ export default function CorpoMentePage() {
                 <strong>terapias holísticas</strong> — como o equilíbrio dos
                 chacras e a reconexão corpo-mente.
               </p>
+              <p className="text-[#4a3b5c] leading-relaxed mb-4">
+                Fundada em <strong>2023 em Guarulhos/SP</strong>, a Clínica Selene oferece atendimento integrativo
+                aberto ao público geral — alunos e não-alunos —, unindo reabilitação corporal, equilíbrio emocional
+                e desenvolvimento pessoal, com aplicação combinada de métodos conforme a necessidade de cada cliente.
+              </p>
               <p className="text-[#4a3b5c] leading-relaxed">
                 Não tratamos sintomas isolados: mapeamos seus temperamentos,
                 harmonizamos sua energia e ativamos seu movimento para uma
@@ -117,6 +122,77 @@ export default function CorpoMentePage() {
                 </p>
               </div>
             ))}
+          </div>
+        </section>
+
+        {/* ── A Clínica ──────────────────────────────────────── */}
+        <section className="container mx-auto px-6 py-16 max-w-6xl">
+          <div className="grid md:grid-cols-2 gap-10 items-center">
+            <div className="mx-auto w-full max-w-sm aspect-[3/4] rounded-2xl overflow-hidden border-2 border-[#D4AF37]/50 shadow-lg">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/images/terapeuta-celio-dlua.jpg"
+                alt="Mestre Célio D'Lua na Clínica Selene"
+                className="w-full h-full object-cover object-top"
+                loading="lazy"
+              />
+            </div>
+            <div>
+              <h2 className="text-3xl font-serif text-[#2a153b] font-bold mb-5 pb-2 border-b-2 border-[#D4AF37] inline-block">
+                A Clínica Selene
+              </h2>
+              <p className="text-[#4a3b5c] leading-relaxed mb-4">
+                Fundada em <strong>2023 em Guarulhos/SP</strong>, a Clínica Selene oferece atendimento
+                integrativo aberto ao público geral — alunos e não-alunos —, unindo reabilitação corporal,
+                equilíbrio emocional e desenvolvimento pessoal, com aplicação combinada de métodos conforme
+                a necessidade de cada cliente.
+              </p>
+              <p className="text-[#4a3b5c] leading-relaxed">
+                Atendimento conduzido por <strong>Mestre Célio D&apos;Lua (Roscelio Pereira Silva)</strong> —
+                Educador Físico, Terapeuta Holístico (IBRATH), Psicanalista (CBPC), especialista em Medicina
+                Chinesa e Acupuntura, Neuropsicologia e criador do método{' '}
+                <strong>Terapia Integrativa do Movimento (T.I.M.)</strong>.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* ── Trajetória, arte e autoria ─────────────────────── */}
+        <section className="container mx-auto px-6 py-16 max-w-6xl">
+          <div className="text-center mb-10">
+            <h2 className="text-3xl md:text-4xl font-serif text-[#2a153b] font-bold mb-3">
+              Trajetória, arte e autoria
+            </h2>
+            <p className="text-[#6B4C9A] max-w-2xl mx-auto text-sm leading-relaxed">
+              Mais de 30 anos dedicados a unir força, saúde, cultura e conhecimento — das artes marciais
+              às terapias integrativas, da educação à escrita.
+            </p>
+          </div>
+          <div className="grid md:grid-cols-2 gap-8 items-start">
+            <figure className="bg-white rounded-2xl border-t-4 border-[#6B4C9A] p-4 shadow-[0_4px_12px_rgba(74,26,107,0.15)]">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/images/cartaz-institucional.jpg"
+                alt="Cartaz institucional com a trajetória de Mestre Célio D'Lua"
+                className="w-full h-auto rounded-xl"
+                loading="lazy"
+              />
+              <figcaption className="text-xs text-[#4a3b5c] text-center mt-3">
+                Trajetória institucional — artes marciais, terapias, educação e cultura.
+              </figcaption>
+            </figure>
+            <figure className="bg-white rounded-2xl border-t-4 border-[#6B4C9A] p-4 shadow-[0_4px_12px_rgba(74,26,107,0.15)]">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/images/retrato-artistico.jpg"
+                alt="Retrato artístico de Mestre Célio D'Lua"
+                className="w-full h-auto rounded-xl"
+                loading="lazy"
+              />
+              <figcaption className="text-xs text-[#4a3b5c] text-center mt-3">
+                Retrato artístico — arte, cultura e autoria.
+              </figcaption>
+            </figure>
           </div>
         </section>
 

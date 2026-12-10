@@ -12,12 +12,15 @@ const SERVICOS = [
   'Reiki',
   'Liberação Miofascial',
   'Drenagem Linfática',
+  'Massoterapia',
+  'Reflexologia',
+  'Yoga',
+  'Abordagem Integrada',
+  'T.I.M. — Terapia Integrativa do Movimento (Atendimento & Mentoria)',
   'Mentoria / Psicanálise',
   'Hipnoterapia',
   'Terapia Cognitivo-Comportamental',
-  'Massoterapia',
-  'Reflexologia',
-  'Avaliação Neurológica',
+  'Avaliação Integrativa',
 ]
 
 const BLOG_URL = 'https://seleneterapeutica.blogspot.com/'
@@ -196,11 +199,11 @@ export default function ContatoPage() {
                     <div className="bg-gradient-to-br from-[#E8E0F0]/60 to-[#F5F0FA]/60 border-2 border-[#D4AF37]/40 rounded-xl p-6">
                       <h3 className="text-lg font-bold text-[#3d2352] mb-4">📍 Localização</h3>
                       <p className="text-[#6B4C9A] text-sm font-semibold mb-1">Endereço:</p>
-                      <p className="text-[#2D2D2D] text-sm">Guarulhos — SP, Brasil</p>
-                      <p className="text-[#2D2D2D] text-sm">Lisboa, Portugal</p>
+                      <p className="text-[#2D2D2D] text-sm">Rua Mário de Jesus Rodrigues, 38</p>
+                      <p className="text-[#2D2D2D] text-sm">Jardim Maia — Guarulhos/SP — CEP 07115-360</p>
                       <p className="text-[#6B4C9A] text-sm font-semibold mt-4 mb-1">Atendimento:</p>
-                      <p className="text-[#2D2D2D] text-sm">Segunda a Sexta: 9h – 19h</p>
-                      <p className="text-[#2D2D2D] text-sm">Sábado: 9h – 13h</p>
+                      <p className="text-[#2D2D2D] text-sm">Segunda a Sexta: 09h00 às 19h00</p>
+                      <p className="text-[#2D2D2D] text-sm">Sábado, Domingo e Feriados: sob agendamento</p>
                     </div>
                     <div className="bg-gradient-to-br from-[#E8E0F0]/60 to-[#F5F0FA]/60 border-2 border-[#D4AF37]/40 rounded-xl p-6">
                       <h3 className="text-lg font-bold text-[#3d2352] mb-4">📱 Canais de Atendimento</h3>
@@ -208,8 +211,8 @@ export default function ContatoPage() {
                       <a href="https://wa.me/5511915909002" target="_blank" rel="noopener noreferrer"
                         className="text-[#b38728] font-bold hover:underline">(11) 91590-9002</a>
                       <p className="text-[#6B4C9A] text-sm font-semibold mt-4 mb-1">E-mail:</p>
-                      <a href="mailto:contato@clinicaselene.pt"
-                        className="text-[#b38728] text-sm hover:underline">contato@clinicaselene.pt</a>
+                      <a href="mailto:seleneclinicaterapeutica@gmail.com"
+                        className="text-[#b38728] text-sm hover:underline break-all">seleneclinicaterapeutica@gmail.com</a>
                       <p className="text-[#6B4C9A] text-sm font-semibold mt-4 mb-1">Instagram:</p>
                       <p className="text-[#2D2D2D] text-sm">@ClinicaSelene</p>
                     </div>
@@ -304,14 +307,19 @@ export default function ContatoPage() {
               {/* Avatar card */}
               <div className="rounded-2xl p-6 border-2 border-[#D4AF37]/40 text-center"
                 style={{ background: 'linear-gradient(135deg,#3d2352,#2a153b)' }}>
-                <div className="w-40 h-40 mx-auto mb-4 rounded-full border-4 border-[#D4AF37]/60 flex items-center justify-center text-6xl"
-                  style={{ background: 'linear-gradient(135deg, #bf953f 0%, #fcf6ba 50%, #b38728 100%)' }}>
-                  👤
+                <div className="mx-auto mb-4 w-full max-w-[260px] aspect-[3/4] rounded-2xl overflow-hidden border-2 border-[#D4AF37]/60 shadow-xl">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src="/images/terapeuta-celio-dlua.jpg"
+                    alt="Mestre Célio D'Lua ao lado do logo da Clínica Selene"
+                    className="w-full h-full object-cover object-top"
+                    loading="lazy"
+                  />
                 </div>
                 <h3 className="text-xl font-bold text-[#fcf6ba] mb-1">Roscelio P. Silva</h3>
                 <p className="text-[#D4AF37] font-semibold text-sm">Mestre Célio D&apos;Lua</p>
                 <div className="mt-4 flex flex-wrap justify-center gap-2 text-xs">
-                  {['Massoterapia','Shiatsu','Quiropraxia','Reiki','Hipnoterapia','TCC','Psicanálise'].map(tag => (
+                  {['Educador Físico','IBRATH','CBPC','Medicina Chinesa','Acupuntura','Neuropsicologia','T.I.M.'].map(tag => (
                     <span key={tag} className="px-2 py-1 rounded-full border border-[#D4AF37]/40 text-[#fcf6ba]">{tag}</span>
                   ))}
                 </div>
@@ -320,19 +328,19 @@ export default function ContatoPage() {
               {/* Bio */}
               <div className="space-y-4 text-[#E8E0F0] text-sm leading-relaxed">
                 <p>
+                  Atendimento conduzido por <strong className="text-[#fcf6ba]">Mestre Célio D&apos;Lua (Roscelio Pereira Silva)</strong> —
+                  Educador Físico, Terapeuta Holístico (IBRATH), Psicanalista (CBPC), especialista em Medicina Chinesa
+                  e Acupuntura, Neuropsicologia e criador do método <strong className="text-[#fcf6ba]">Terapia Integrativa do Movimento (T.I.M.)</strong>.
+                </p>
+                <p>
+                  A <strong className="text-[#fcf6ba]">Clínica Selene</strong>, fundada em 2023 em Guarulhos/SP, oferece atendimento
+                  integrativo aberto ao público geral — alunos e não-alunos —, unindo reabilitação corporal, equilíbrio
+                  emocional e desenvolvimento pessoal, com aplicação combinada de métodos conforme a necessidade de cada cliente.
+                </p>
+                <p>
                   Sou Mestre de Capoeira, professor de diversas artes marciais e instrutor de modalidades que unem
-                  disciplina, foco e superação. Acredito que o movimento é uma poderosa ferramenta de transformação,
-                  capaz de fortalecer o corpo e despertar a mente.
-                </p>
-                <p>
-                  Na minha clínica, atuo como terapeuta responsável em Massoterapia, Shiatsu, Quiropraxia,
-                  Reflexologia e Reiki, além de trabalhar com psicanálise, terapia cognitivo-comportamental e hipnose.
-                  Meu propósito é ajudar cada pessoa a ressignificar dores, encontrar equilíbrio e conquistar uma vida
-                  mais plena.
-                </p>
-                <p>
-                  Também sou escritor de livros e apostilas que unem arte marcial, autoconhecimento e terapia,
-                  compartilhando minha experiência para inspirar e transformar.
+                  disciplina, foco e superação. Também sou escritor de livros e apostilas que unem arte marcial,
+                  autoconhecimento e terapia, compartilhando minha experiência para inspirar e transformar.
                 </p>
                 <p className="text-[#D4AF37] font-semibold italic">
                   &ldquo;Seja como aluno, paciente ou leitor, meu compromisso é guiar você em sua jornada de evolução.&rdquo;
@@ -349,7 +357,7 @@ export default function ContatoPage() {
           </div>
 
           <p className="text-center mt-6 text-[#6B4C9A] text-xs">
-            📍 Jardim Maia — Guarulhos-SP &nbsp;|&nbsp; 📱 (11) 91590-9002
+            📍 Rua Mário de Jesus Rodrigues, 38 — Jardim Maia, Guarulhos/SP — CEP 07115-360 &nbsp;|&nbsp; 📱 (11) 91590-9002
           </p>
         </div>
       </main>

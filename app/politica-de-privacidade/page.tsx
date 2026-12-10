@@ -46,7 +46,7 @@ export default function PoliticaPrivacidadePage() {
               </p>
               <p className="text-sm mt-2"
                  style={{ color: '#E8E0F0', fontFamily: 'Open Sans, sans-serif' }}>
-                Contato: <a href="mailto:contato@clinicaselene.pt" className="underline" style={{ color: '#D4AF37' }}>contato@clinicaselene.pt</a> | WhatsApp: <a href="https://wa.me/5511915909002" className="underline" style={{ color: '#D4AF37' }}>(11) 91590-9002</a>
+                Contato: <a href="mailto:seleneclinicaterapeutica@gmail.com" className="underline" style={{ color: '#D4AF37' }}>seleneclinicaterapeutica@gmail.com</a> | WhatsApp: <a href="https://wa.me/5511915909002" className="underline" style={{ color: '#D4AF37' }}>(11) 91590-9002</a>
               </p>
             </section>
 
@@ -162,7 +162,7 @@ export default function PoliticaPrivacidadePage() {
               <ul className="text-sm space-y-1 ml-4 list-disc mt-2"
                   style={{ color: '#E8E0F0', fontFamily: 'Open Sans, sans-serif' }}>
                 <li>WhatsApp: <a href="https://wa.me/5511915909002" className="underline" style={{ color: '#D4AF37' }}>(11) 91590-9002</a></li>
-                <li>E-mail: <a href="mailto:contato@clinicaselene.pt" className="underline" style={{ color: '#D4AF37' }}>contato@clinicaselene.pt</a></li>
+                <li>E-mail: <a href="mailto:seleneclinicaterapeutica@gmail.com" className="underline" style={{ color: '#D4AF37' }}>seleneclinicaterapeutica@gmail.com</a></li>
               </ul>
             </section>
 

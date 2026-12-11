@@ -132,7 +132,7 @@ export default function MentoriaPage() {
         </p>
       </div>
       <div class="footer">
-        Clínica Selene • Mentoria Integrativa<br>
+        Clínica Selene • Terapia Integrativa e Mentoria<br>
         WhatsApp: (11) 91590-9002
       </div>
       </body></html>

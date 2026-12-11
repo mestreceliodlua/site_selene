@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   alternates: { canonical: '/corpo-mente' },
   title: 'Corpo & Mente | Clínica Selene',
   description:
-    'A Terapia Integrativa do Movimento une psicanálise, TCC, artes marciais e terapias holísticas para equilíbrio corpo-mente. Conheça os 4 pilares na Clínica Selene.',
+    'A Terapia Integrativa e Mentoria une psicanálise, TCC, artes marciais e terapias holísticas para equilíbrio corpo-mente. Conheça os 4 pilares na Clínica Selene.',
 }
 
 /* ── 4 Pilares ─────────────────────────────────────────────── */
@@ -71,7 +71,7 @@ export default function CorpoMentePage() {
           <div className="grid md:grid-cols-2 gap-10 items-center">
             <div>
               <h2 className="text-3xl font-serif text-[#2a153b] font-bold mb-5 pb-2 border-b-2 border-[#D4AF37] inline-block">
-                A Terapia Integrativa do Movimento
+                A Terapia Integrativa e Mentoria
               </h2>
               <p className="text-[#4a3b5c] leading-relaxed mb-4">
                 Nosso método único tece juntos a profundidade da{' '}
@@ -173,7 +173,7 @@ export default function CorpoMentePage() {
                 Atendimento conduzido por <strong>Mestre Célio D&apos;Lua (Roscelio Pereira Silva)</strong> —
                 Educador Físico, Terapeuta Holístico (IBRATH), Psicanalista (CBPC), especialista em Medicina
                 Chinesa e Acupuntura, Neuropsicologia e criador do método{' '}
-                <strong>Terapia Integrativa do Movimento (T.I.M.)</strong>.
+                <strong>Terapia Integrativa e Mentoria</strong>.
               </p>
             </div>
           </div>

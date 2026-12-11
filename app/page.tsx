@@ -162,6 +162,43 @@ export default function HomePage() {
           </div>
         </div>
 
+        {/* ── Avaliação Integrativa ────────────────────────── */}
+        <section className="container mx-auto px-6 pb-4 max-w-5xl">
+          <div className="glass-card rounded-3xl p-6 md:p-8 shadow-xl grid md:grid-cols-[auto_1fr] gap-6 items-center">
+            <div className="mx-auto md:mx-0 w-16 h-16 rounded-2xl bg-[#6B4C9A]/15 flex items-center justify-center border border-[#d4af37]/40">
+              <svg className="w-9 h-9 text-[#6B4C9A]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+                <path d="M9 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z" />
+                <path d="M9 8h6M9 12h6M9 16h3" />
+              </svg>
+            </div>
+            <div className="text-center md:text-left">
+              <p className="text-xs uppercase tracking-widest text-[#6B4C9A] font-semibold mb-1">
+                Primeiro passo
+              </p>
+              <h2 className="text-2xl md:text-3xl font-serif text-[#2a153b] font-bold mb-2">
+                Avaliação Integrativa
+              </h2>
+              <p className="text-sm text-[#4a3b5c] leading-relaxed mb-4 max-w-xl">
+                Perfil inicial, histórico corporal e emocional e mapeamento personalizado, para indicar
+                o conjunto de terapias mais adequado ao seu momento.
+              </p>
+              <div className="flex flex-col sm:flex-row gap-3 justify-center md:justify-start">
+                <a href="/neuroeval" className="btn-gold px-7 py-3 rounded-full text-sm font-bold">
+                  Fazer a Avaliação Integrativa
+                </a>
+                <a
+                  href={SITE.whatsappAgendar}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-7 py-3 rounded-full text-sm font-semibold border-2 border-[#6B4C9A]/40 text-[#3d2352] hover:bg-[#6B4C9A]/10 transition-colors"
+                >
+                  Tirar dúvidas no WhatsApp
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+
         {/* ── Quem conduz ──────────────────────────────────── */}
         <section className="container mx-auto px-6 py-12 max-w-5xl">
           <div className="glass-card rounded-3xl p-6 md:p-8 shadow-xl grid md:grid-cols-2 gap-8 items-center">

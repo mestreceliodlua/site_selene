@@ -15,8 +15,9 @@ const NAV_ITEMS = [
   { href: '/',            label: 'Início' },
   { href: '/mobilidade',  label: 'Serviços' },
   { href: '/corpo-mente', label: 'Sobre' },
+  { href: '/neuroeval',   label: 'Avaliação Integrativa' },
   { href: '/blog',        label: 'Blog' },
-  { href: '/contato',     label: 'Contato & Agendamento' },
+  { href: '/contato',     label: 'Contato' },
 ]
 
 export default function Header({
@@ -171,11 +172,11 @@ export default function Header({
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => setMenuOpen(false)}
-                className={`py-2 px-3 rounded-lg text-sm font-semibold transition-colors ${
+                className={`py-2 px-3 rounded-lg text-sm font-semibold leading-snug transition-colors ${
                   isDark ? 'text-[#fcf6ba] hover:bg-white/10' : 'text-[#3d2352] hover:bg-white/20'
                 }`}
               >
-                Treina com a gente? Conheça o CTM Cabapuã ↗
+                Treina com a gente? Conheça o CTM Cabapuã
               </a>
 
               <div className="px-3 pt-2">

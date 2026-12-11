@@ -1,6 +1,7 @@
 import Header from '../components/Header'
 import Footer from '../components/Footer'
 import { PromocoesSection } from '../components/PromocoesSection'
+import { SITE } from '../lib/site'
 
 /* ── Dados de terapias ─────────────────────────────────────── */
 const MOBILIDADE = [
@@ -13,7 +14,7 @@ const MOBILIDADE = [
 ]
 const MENTE = [
   { titulo: 'Mentoria / Psicanálise', desc: 'Reestruturação e suporte emocional profundo para autoconhecimento.', icon: MentoriaIcon },
-  { titulo: 'Reiki',                  desc: 'Canalização de energia universal para equilíbrio e cura integral.',   icon: ReikiIcon },
+  { titulo: 'Reiki',                  desc: 'Prática energética para relaxamento profundo e sensação de equilíbrio.',icon: ReikiIcon },
   { titulo: 'Terapia Cognitiva',      desc: 'Reorganização de padrões comportamentais baseada em evidências.',    icon: TerapiaIcon },
   { titulo: 'Hipnoterapia',           desc: 'Acesso ao subconsciente para ressignificação e reprogramação.',       icon: HipnoIcon },
 ]
@@ -46,27 +47,42 @@ export default function HomePage() {
 
         <div className="container mx-auto max-w-4xl text-center relative z-10">
           <p className="text-[#fcf6ba] text-xs font-bold tracking-widest uppercase mb-4">
-            Rua Mário de Jesus Rodrigues, 38 — Jardim Maia, Guarulhos/SP
+            {SITE.enderecoResumido}
           </p>
           <h1 className="text-5xl md:text-7xl font-serif mb-6"
             style={{ background: 'linear-gradient(135deg, #fcf6ba 0%, #D4AF37 40%, #F4E8C1 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}>
             Clínica Selene
           </h1>
-          <p className="text-xl md:text-2xl text-[#E8E0F0] mb-3 font-serif italic">
-            Bem-vindo à sua jornada de equilíbrio e renovação
-          </p>
-          <p className="text-[#c8b6d6] mb-3 max-w-xl mx-auto text-sm">
-            Terapias integrativas para corpo e mente — cuidando de quem você é, de dentro para fora.
+
+          <a
+            href={SITE.googlePerfil}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 rounded-full border border-[#D4AF37]/60 bg-white/10 px-4 py-1.5 mb-5 text-[#fcf6ba] text-xs font-semibold hover:bg-white/15 transition-colors"
+          >
+            <span className="flex gap-0.5" aria-hidden="true">
+              {Array.from({ length: 5 }).map((_, i) => (
+                <svg key={i} className="w-3.5 h-3.5" viewBox="0 0 20 20" fill="#F4C430">
+                  <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                </svg>
+              ))}
+            </span>
+            {SITE.googleNota}
+          </a>
+
+          <p className="text-lg md:text-xl text-[#E8E0F0] mb-4 max-w-2xl mx-auto leading-relaxed">
+            Massagem terapêutica, Shiatsu, Reflexologia e outras terapias integrativas para aliviar
+            tensões, melhorar a mobilidade e cuidar do corpo e da mente.
           </p>
           <p className="text-[#c8b6d6]/90 mb-10 max-w-2xl mx-auto text-xs leading-relaxed">
-            Fundada em 2023 em Guarulhos/SP, a Clínica Selene oferece atendimento integrativo aberto ao público geral
-            — alunos e não-alunos —, unindo reabilitação corporal, equilíbrio emocional e desenvolvimento pessoal,
-            com aplicação combinada de métodos conforme a necessidade de cada cliente.
+            Fundada em 2023 no Parque Renato Maia, em Guarulhos/SP, a Clínica Selene atende o público geral
+            — alunos e não-alunos —, unindo reabilitação corporal, equilíbrio emocional e desenvolvimento
+            pessoal, com aplicação combinada de métodos conforme a necessidade de cada cliente.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <a href="/contato"
+            <a href={SITE.whatsappAgendar} target="_blank" rel="noopener noreferrer"
               className="btn-gold px-8 py-4 rounded-full text-base font-bold">
-              Agendar Sessão
+              💬 Agendar pelo WhatsApp
             </a>
             <a href="/neuroeval"
               className="px-8 py-4 rounded-full text-base font-semibold border-2 border-[#D4AF37]/60 text-[#f0e8ff] hover:bg-white/10 transition-all">
@@ -89,7 +105,7 @@ export default function HomePage() {
             {/* Mobilidade e Cura */}
             <section>
               <h2 className="text-2xl font-serif text-[#2a153b] font-bold mb-6 pb-2 border-b-2 border-[#d4af37] inline-block">
-                Cuidados de Mobilidade e Cura
+                Terapias Corporais
               </h2>
               <div className="grid sm:grid-cols-2 gap-5">
                 {MOBILIDADE.map(({ titulo, desc, icon: Icon }) => (
@@ -137,11 +153,11 @@ export default function HomePage() {
 
           {/* ── CTA central ─────────────────────────────────── */}
           <div className="mt-14 text-center">
-            <a href="/contato" className="btn-gold px-10 py-3.5 rounded-full text-base border-2 border-white/60">
-              Agendar Minha Sessão
+            <a href={SITE.whatsappAgendar} target="_blank" rel="noopener noreferrer" className="btn-gold px-10 py-3.5 rounded-full text-base border-2 border-white/60">
+              💬 Agendar pelo WhatsApp
             </a>
             <p className="mt-3 text-xs text-[#4a3b5c]/80">
-              Rua Mário de Jesus Rodrigues, 38 — Jardim Maia — (11) 91590-9002
+              {SITE.enderecoResumido} — {SITE.telefone}
             </p>
           </div>
         </div>
@@ -186,7 +202,9 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* ── Depoimentos ──────────────────────────────────── */}
+        <PromocoesSection />
+
+        {/* ── Depoimentos (depois dos serviços) ────────────── */}
         <section className="mt-4 py-16 px-6"
           style={{ background: 'linear-gradient(135deg, rgba(61,35,82,0.06) 0%, rgba(107,76,154,0.08) 100%)' }}>
           <div className="container mx-auto max-w-6xl">
@@ -227,7 +245,7 @@ export default function HomePage() {
             </div>
 
             <div className="text-center mt-8">
-              <a href="https://share.google/J4X8fDTV13EUymuaC"
+              <a href={SITE.googlePerfil}
                 target="_blank" rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 text-[#6B4C9A] hover:text-[#3d2352] text-sm font-semibold transition-colors underline underline-offset-2">
                 Ver mais avaliações no Google
@@ -238,8 +256,6 @@ export default function HomePage() {
             </div>
           </div>
         </section>
-
-        <PromocoesSection />
 
       </main>
 

@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { useForm, ValidationError } from '@formspree/react'
 import SiteShell from '../components/SiteShell'
+import MapaLocal from '../../components/MapaLocal'
 
 const FORMSPREE_ID = 'mljeezba'
 
@@ -14,6 +15,7 @@ const SERVICOS = [
   'Drenagem Linfática',
   'Massoterapia',
   'Reflexologia',
+  'Bambu Terapia',
   'Yoga',
   'Abordagem Integrada',
   'T.I.M. — Terapia Integrativa do Movimento (Atendimento & Mentoria)',
@@ -200,7 +202,7 @@ export default function ContatoPage() {
                       <h3 className="text-lg font-bold text-[#3d2352] mb-4">📍 Localização</h3>
                       <p className="text-[#6B4C9A] text-sm font-semibold mb-1">Endereço:</p>
                       <p className="text-[#2D2D2D] text-sm">Rua Mário de Jesus Rodrigues, 38</p>
-                      <p className="text-[#2D2D2D] text-sm">Jardim Maia — Guarulhos/SP — CEP 07115-360</p>
+                      <p className="text-[#2D2D2D] text-sm">Parque Renato Maia — Guarulhos/SP — CEP 07115-360</p>
                       <p className="text-[#6B4C9A] text-sm font-semibold mt-4 mb-1">Atendimento:</p>
                       <p className="text-[#2D2D2D] text-sm">Segunda a Sexta: 09h00 às 19h00</p>
                       <p className="text-[#2D2D2D] text-sm">Sábado, Domingo e Feriados: sob agendamento</p>
@@ -214,7 +216,11 @@ export default function ContatoPage() {
                       <a href="mailto:seleneclinicaterapeutica@gmail.com"
                         className="text-[#b38728] text-sm hover:underline break-all">seleneclinicaterapeutica@gmail.com</a>
                       <p className="text-[#6B4C9A] text-sm font-semibold mt-4 mb-1">Instagram:</p>
-                      <p className="text-[#2D2D2D] text-sm">@ClinicaSelene</p>
+                      <a href="https://www.instagram.com/clinica_selene/" target="_blank" rel="noopener noreferrer me"
+                        className="text-[#b38728] text-sm hover:underline">@clinica_selene</a>
+                      <p className="text-[#6B4C9A] text-sm font-semibold mt-4 mb-1">Threads:</p>
+                      <a href="https://www.threads.com/@terapia.integrativa.movimento" target="_blank" rel="noopener noreferrer me"
+                        className="text-[#b38728] text-sm hover:underline break-all">@terapia.integrativa.movimento</a>
                     </div>
                   </div>
                   <div className="mt-6 text-center">
@@ -362,8 +368,12 @@ export default function ContatoPage() {
           </div>
 
           <p className="text-center mt-6 text-[#6B4C9A] text-xs">
-            📍 Rua Mário de Jesus Rodrigues, 38 — Jardim Maia, Guarulhos/SP — CEP 07115-360 &nbsp;|&nbsp; 📱 (11) 91590-9002
+            📍 Rua Mário de Jesus Rodrigues, 38 — Parque Renato Maia, Guarulhos/SP — CEP 07115-360 &nbsp;|&nbsp; 📱 (11) 91590-9002
           </p>
+
+          <div className="mt-8">
+            <MapaLocal />
+          </div>
         </div>
       </main>
 

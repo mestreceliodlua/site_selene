@@ -1,11 +1,12 @@
 import type { Metadata } from 'next'
 import Header from '../components/Header'
 import Footer from '../components/Footer'
+import { SITE } from '../../lib/site'
 
 export const metadata: Metadata = {
   alternates: { canonical: '/mobilidade' },
-  title: 'Mobilidade e Cura | Clínica Selene',
-  description: 'Terapias de mobilidade e cura corporal: Massoterapia, Shiatsu, Quiropraxia, Reflexologia, Drenagem Linfática, Liberação Miofascial, Yoga e Abordagem Integrada.',
+  title: 'Massagem, Shiatsu e Reflexologia | Clínica Selene',
+  description: 'Massagem terapêutica, Shiatsu, Reflexologia, Terapia miofascial, Bambu terapia, Drenagem linfática e outras terapias corporais no Parque Renato Maia, Guarulhos/SP. Agende pelo WhatsApp.',
 }
 
 const TERAPIAS = [
@@ -40,8 +41,13 @@ const TERAPIAS = [
     beneficios: ['Aumento de mobilidade', 'Redução de dor crônica', 'Melhora do desempenho físico'],
   },
   {
+    nome: 'Bambu Terapia',
+    desc: 'Massagem com bastões de bambu aquecidos, que deslizam sobre a musculatura aplicando pressão constante e profunda.',
+    beneficios: ['Relaxamento profundo da musculatura', 'Alívio de tensões acumuladas', 'Sensação de leveza após a sessão'],
+  },
+  {
     nome: 'Reiki',
-    desc: 'Canalização de energia universal para promover cura física, emocional e espiritual profunda.',
+    desc: 'Prática energética de imposição de mãos que favorece relaxamento profundo e sensação de equilíbrio.',
     beneficios: ['Equilíbrio energético', 'Redução de ansiedade', 'Bem-estar geral'],
   },
   {
@@ -59,7 +65,7 @@ const TERAPIAS = [
 export default function MobilidadePage() {
   return (
     <div className="min-h-screen bg-selene-gradient flex flex-col">
-      <Header tituloPagina="Mobilidade e Cura" variante="escuro" />
+      <Header tituloPagina="Terapias Corporais" variante="escuro" />
 
       <main className="flex-grow container mx-auto px-6 py-12 max-w-4xl">
         <div className="text-center mb-12">
@@ -67,10 +73,11 @@ export default function MobilidadePage() {
             Clínica Selene
           </p>
           <h1 className="text-4xl md:text-5xl font-serif text-[#2a153b] mb-4">
-            Mobilidade e Cura
+            Terapias Corporais
           </h1>
           <p className="text-[#4a3b5c] max-w-2xl mx-auto leading-relaxed">
-            Terapias corporais que liberam tensões, restauram o equilíbrio e devolvem a vitalidade ao seu corpo.
+            Terapias corporais que liberam tensões, favorecem o equilíbrio e devolvem vitalidade ao seu corpo.
+            Consulte disponibilidade e valores pelo WhatsApp.
           </p>
         </div>
 
@@ -97,15 +104,28 @@ export default function MobilidadePage() {
                     </li>
                   ))}
                 </ul>
+
+                <a
+                  href={SITE.whatsappAgendar}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-4 inline-flex items-center gap-2 px-5 py-2 rounded-full text-sm font-bold text-[#2a153b] shadow-sm hover:shadow-md transition-all"
+                  style={{ background: 'linear-gradient(135deg, #bf953f 0%, #fcf6ba 40%, #b38728 100%)' }}
+                >
+                  💬 Agendar pelo WhatsApp
+                </a>
               </div>
             </div>
           ))}
         </div>
 
         <div className="text-center mt-12">
-          <a href="/agendamento" className="btn-gold text-base px-10 py-3 rounded-full">
-            Agendar uma Sessão
+          <a href={SITE.whatsappAgendar} target="_blank" rel="noopener noreferrer" className="btn-gold text-base px-10 py-3 rounded-full">
+            💬 Agendar pelo WhatsApp
           </a>
+          <p className="mt-3 text-xs text-[#4a3b5c]/80">
+            {SITE.enderecoResumido} — {SITE.telefone}
+          </p>
         </div>
       </main>
 

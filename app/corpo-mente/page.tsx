@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Header from '../components/Header'
 import Footer from '../components/Footer'
 import Link from 'next/link'
+import { SITE } from '../../lib/site'
 
 export const metadata: Metadata = {
   alternates: { canonical: '/corpo-mente' },
@@ -152,6 +153,21 @@ export default function CorpoMentePage() {
                 integrativo aberto ao público geral — alunos e não-alunos —, unindo reabilitação corporal,
                 equilíbrio emocional e desenvolvimento pessoal, com aplicação combinada de métodos conforme
                 a necessidade de cada cliente.
+              </p>
+              <p className="text-[#4a3b5c] leading-relaxed mb-4">
+                A clínica integra um ecossistema de saúde, movimento e cultura construído ao longo dos anos:
+                o <strong>CTM Cabapuã</strong>, dedicado às artes marciais e ao condicionamento físico, em
+                atividade <strong>desde 2018</strong>; a <strong>Clínica Selene</strong>, <strong>desde 2023</strong>;
+                e a <strong>Uracan Fight Wear</strong>, <strong>desde 2025</strong>, com vestuário para quem treina.
+                Conheça o CTM em{' '}
+                <a
+                  href={SITE.redes.ctm}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-[#6B4C9A] underline underline-offset-2 hover:text-[#3d2352]"
+                >
+                  cabapua.com.br
+                </a>.
               </p>
               <p className="text-[#4a3b5c] leading-relaxed">
                 Atendimento conduzido por <strong>Mestre Célio D&apos;Lua (Roscelio Pereira Silva)</strong> —

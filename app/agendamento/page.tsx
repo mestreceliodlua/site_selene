@@ -2,10 +2,11 @@
 import { useState, type FormEvent } from 'react'
 import Header from '../../components/Header'
 import Footer from '../components/Footer'
+import MapaLocal from '../../components/MapaLocal'
 
 const SERVICOS = [
   'Shiatsu', 'Quiropraxia', 'Reiki', 'Liberação Miofascial',
-  'Drenagem Linfática', 'Massoterapia', 'Reflexologia', 'Yoga',
+  'Drenagem Linfática', 'Massoterapia', 'Reflexologia', 'Bambu Terapia', 'Yoga',
   'Abordagem Integrada', 'T.I.M. — Terapia Integrativa do Movimento (Atendimento & Mentoria)',
   'Mentoria / Psicanálise', 'Terapia Cognitivo-Comportamental', 'Hipnoterapia',
   'Avaliação Integrativa',
@@ -174,7 +175,7 @@ export default function AgendamentoPage() {
                       <h3 className="text-lg font-bold text-[#3d2352] mb-4">📍 Localização</h3>
                       <p className="text-[#6B4C9A] text-sm font-semibold mb-1">Endereço:</p>
                       <p className="text-[#2D2D2D] text-sm">Rua Mário de Jesus Rodrigues, 38</p>
-                      <p className="text-[#2D2D2D] text-sm">Jardim Maia — Guarulhos/SP — CEP 07115-360</p>
+                      <p className="text-[#2D2D2D] text-sm">Parque Renato Maia — Guarulhos/SP — CEP 07115-360</p>
                       <p className="text-[#6B4C9A] text-sm font-semibold mt-4 mb-1">Atendimento:</p>
                       <p className="text-[#2D2D2D] text-sm">Segunda a Sexta: 09h00 às 19h00</p>
                       <p className="text-[#2D2D2D] text-sm">Sábado, Domingo e Feriados: sob agendamento</p>
@@ -188,7 +189,11 @@ export default function AgendamentoPage() {
                       <a href="mailto:seleneclinicaterapeutica@gmail.com"
                         className="text-[#b38728] text-sm hover:underline break-all">seleneclinicaterapeutica@gmail.com</a>
                       <p className="text-[#6B4C9A] text-sm font-semibold mt-4 mb-1">Instagram:</p>
-                      <p className="text-[#2D2D2D] text-sm">@ClinicaSelene</p>
+                      <a href="https://www.instagram.com/clinica_selene/" target="_blank" rel="noopener noreferrer me"
+                        className="text-[#b38728] text-sm hover:underline">@clinica_selene</a>
+                      <p className="text-[#6B4C9A] text-sm font-semibold mt-4 mb-1">Threads:</p>
+                      <a href="https://www.threads.com/@terapia.integrativa.movimento" target="_blank" rel="noopener noreferrer me"
+                        className="text-[#b38728] text-sm hover:underline break-all">@terapia.integrativa.movimento</a>
                     </div>
                   </div>
                   <div className="mt-6 text-center">
@@ -224,6 +229,10 @@ export default function AgendamentoPage() {
               )}
             </div>{/* /relative z-10 */}
           </div>
+        </div>
+
+        <div className="max-w-4xl mx-auto px-4 pb-10">
+          <MapaLocal />
         </div>
       </main>
 

@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 
 const DESCRICAO =
-  'Fale com a Clínica Selene em Guarulhos/SP: Rua Mário de Jesus Rodrigues, 38 — Jardim Maia. WhatsApp (11) 91590-9002. Segunda a sexta, 09h às 19h; sábado, domingo e feriados sob agendamento.';
+  'Fale com a Clínica Selene em Guarulhos/SP: Rua Mário de Jesus Rodrigues, 38 — Parque Renato Maia. WhatsApp (11) 91590-9002. Segunda a sexta, 09h às 19h; sábado, domingo e feriados sob agendamento.';
 
 export const metadata: Metadata = {
   title: 'Contato & Agendamento | Clínica Selene',

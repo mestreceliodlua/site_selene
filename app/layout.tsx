@@ -5,7 +5,9 @@ import { Inter } from 'next/font/google';
 const inter = Inter({ subsets: ['latin'] });
 
 const DESCRICAO =
-  'Clínica Selene: atendimento integrativo desde 2023 em Guarulhos/SP, unindo reabilitação corporal, equilíbrio emocional e desenvolvimento pessoal.';
+  'Clínica Selene, no Parque Renato Maia (Guarulhos/SP): massagem terapêutica, shiatsu, reflexologia, terapia miofascial, bambu terapia e drenagem linfática. Atendimento integrativo desde 2023.';
+
+const TITULO = 'Clínica Selene | Massagem, Shiatsu e Reflexologia em Guarulhos';
 
 const DADOS_ESTRUTURADOS = {
   '@context': 'https://schema.org',
@@ -23,7 +25,7 @@ const DADOS_ESTRUTURADOS = {
   currenciesAccepted: 'BRL',
   address: {
     '@type': 'PostalAddress',
-    streetAddress: 'Rua Mário de Jesus Rodrigues, 38',
+    streetAddress: 'Rua Mário de Jesus Rodrigues, 38 - Parque Renato Maia',
     addressLocality: 'Guarulhos',
     addressRegion: 'SP',
     postalCode: '07115-360',
@@ -42,7 +44,10 @@ const DADOS_ESTRUTURADOS = {
     },
   ],
   sameAs: [
-    'https://instagram.com/ClinicaSelene',
+    'https://www.instagram.com/clinica_selene/',
+    'https://www.threads.com/@terapia.integrativa.movimento',
+    'https://www.instagram.com/ctcabapua/',
+    'https://cabapua.com.br',
     'https://seleneterapeutica.blogspot.com',
   ],
   founder: {
@@ -55,7 +60,7 @@ const DADOS_ESTRUTURADOS = {
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://clinicaselene.com.br'),
-  title: 'Clínica Selene — Terapias Integrativas em Guarulhos/SP',
+  title: TITULO,
   description: DESCRICAO,
   applicationName: 'Clínica Selene',
   authors: [{ name: 'Mestre Célio D\'Lua' }],
@@ -70,20 +75,20 @@ export const metadata: Metadata = {
     locale: 'pt_BR',
     url: '/',
     siteName: 'Clínica Selene',
-    title: 'Clínica Selene — Terapias Integrativas em Guarulhos/SP',
+    title: TITULO,
     description: DESCRICAO,
     images: [
       {
         url: '/images/selene-og.jpg',
         width: 1200,
         height: 630,
-        alt: 'Clínica Selene — Terapias Integrativas em Guarulhos/SP',
+        alt: 'Clínica Selene — massagem, shiatsu e reflexologia no Parque Renato Maia, Guarulhos',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Clínica Selene — Terapias Integrativas em Guarulhos/SP',
+    title: TITULO,
     description: DESCRICAO,
     images: ['/images/selene-og.jpg'],
   },

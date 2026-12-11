@@ -1,7 +1,9 @@
 'use client'
 import React from 'react'
-import { FaWhatsapp, FaInstagram } from 'react-icons/fa'
+import Link from 'next/link'
+import { FaWhatsapp, FaInstagram, FaMapMarkerAlt, FaClock, FaEnvelope } from 'react-icons/fa'
 import ContadorAcessos from './ContadorAcessos'
+import { SITE } from '../lib/site'
 
 export default function Footer() {
   return (
@@ -34,62 +36,16 @@ export default function Footer() {
             </div>
             <div>
               <h3 className="font-serif text-xl font-bold text-[#fcf6ba]">Clínica Selene</h3>
-              <p className="text-xs text-[#e3dbe8]/70">Terapêutica e Estética</p>
+              <p className="text-xs text-[#e3dbe8]/70">Terapias Integrativas</p>
             </div>
           </div>
           <p className="text-xs text-[#e3dbe8]/70 max-w-xs leading-relaxed">
-            Promovendo equilíbrio, saúde integrativa e bem-estar físico e mental.
+            Massagem terapêutica, Shiatsu, Reflexologia, Terapia miofascial, Bambu terapia
+            e Drenagem linfática no Parque Renato Maia, em Guarulhos/SP.
           </p>
-        </div>
 
-        {/* Contato e localização */}
-        <div className="space-y-2 text-sm">
-          <h4 className="font-serif text-[#d4af37] font-semibold text-base mb-3">Atendimento</h4>
-          <p className="flex items-center justify-center md:justify-start gap-2">
-            <span aria-hidden="true">📍</span>
-            <span><strong className="text-white">Local:</strong> Rua Mário de Jesus Rodrigues, 38 — Jardim Maia, Guarulhos/SP — CEP 07115-360</span>
-          </p>
-          <p className="flex items-center justify-center md:justify-start gap-2">
-            <FaWhatsapp className="text-green-400 flex-shrink-0" aria-hidden="true" />
-            <a href="https://wa.me/5511915909002" target="_blank" rel="noopener noreferrer"
-              className="text-green-400 hover:text-green-300 transition font-semibold">
-              (11) 91590-9002
-            </a>
-          </p>
-          <p className="flex items-center justify-center md:justify-start gap-2">
-            <span aria-hidden="true">✉️</span>
-            <a href="mailto:seleneclinicaterapeutica@gmail.com"
-              className="text-[#fcf6ba]/80 hover:text-[#fcf6ba] transition text-xs break-all">
-              seleneclinicaterapeutica@gmail.com
-            </a>
-          </p>
-          <p className="flex items-center justify-center md:justify-start gap-2">
-            <span aria-hidden="true">🌐</span>
-            <a href="https://seleneterapeutica.blogspot.com" target="_blank" rel="noopener noreferrer"
-              className="text-[#fcf6ba]/70 hover:text-[#fcf6ba] transition text-xs">
-              seleneterapeutica.blogspot.com
-            </a>
-          </p>
-          <p className="flex items-center justify-center md:justify-start gap-2">
-            <span aria-hidden="true">🕐</span>
-            <span className="text-xs text-[#e3dbe8]/70">Seg – Sex: 09h00–19h00 &nbsp;|&nbsp; Sáb, Dom e feriados: sob agendamento</span>
-          </p>
-        </div>
-
-        {/* Redes sociais */}
-        <div className="flex flex-col items-center md:items-end gap-4">
-          <span className="text-sm text-[#fcf6ba] font-medium">Siga-nos no Instagram</span>
           <a
-            href="https://instagram.com/ClinicaSelene"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#3d2352] border border-[#d4af37]/40 text-[#fcf6ba] hover:bg-[#d4af37] hover:text-[#1A0D2E] transition-all text-sm font-semibold"
-          >
-            <FaInstagram aria-hidden="true" />
-            @ClinicaSelene
-          </a>
-          <a
-            href="https://wa.me/5511915909002?text=Olá! Gostaria de agendar uma sessão na Clínica Selene."
+            href={SITE.whatsappAgendar}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-green-800/60 border border-green-500/40 text-green-300 hover:bg-green-700 hover:text-white transition-all text-sm font-semibold"
@@ -97,6 +53,82 @@ export default function Footer() {
             <FaWhatsapp aria-hidden="true" />
             Agendar pelo WhatsApp
           </a>
+        </div>
+
+        {/* Contato e localização */}
+        <div className="space-y-2 text-sm">
+          <h4 className="font-serif text-[#d4af37] font-semibold text-base mb-3">Atendimento</h4>
+          <p className="flex items-start justify-center md:justify-start gap-2">
+            <FaMapMarkerAlt className="text-[#d4af37] flex-shrink-0 mt-1" aria-hidden="true" />
+            <span><strong className="text-white">Local:</strong> {SITE.enderecoCompleto}</span>
+          </p>
+          <p className="flex items-center justify-center md:justify-start gap-2">
+            <FaWhatsapp className="text-green-400 flex-shrink-0" aria-hidden="true" />
+            <a href={SITE.whatsapp} target="_blank" rel="noopener noreferrer"
+              className="text-green-400 hover:text-green-300 transition font-semibold">
+              {SITE.telefone}
+            </a>
+          </p>
+          <p className="flex items-center justify-center md:justify-start gap-2">
+            <FaEnvelope className="text-[#fcf6ba]/70 flex-shrink-0" aria-hidden="true" />
+            <a href={`mailto:${SITE.email}`}
+              className="text-[#fcf6ba]/80 hover:text-[#fcf6ba] transition text-xs break-all">
+              {SITE.email}
+            </a>
+          </p>
+          <p className="flex items-start justify-center md:justify-start gap-2">
+            <FaClock className="text-[#d4af37] flex-shrink-0 mt-1" aria-hidden="true" />
+            <span className="text-xs text-[#e3dbe8]/70">{SITE.horarios}</span>
+          </p>
+        </div>
+
+        {/* Redes sociais e links */}
+        <div className="flex flex-col items-center md:items-end gap-3">
+          <span className="text-sm text-[#fcf6ba] font-medium">Siga a Clínica Selene</span>
+
+          <div className="flex flex-col items-center md:items-end gap-2">
+            <a
+              href={SITE.redes.instagram}
+              target="_blank"
+              rel="noopener noreferrer me"
+              className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-[#3d2352] border border-[#d4af37]/40 text-[#fcf6ba] hover:bg-[#d4af37] hover:text-[#1A0D2E] transition-all text-sm font-semibold"
+            >
+              <FaInstagram aria-hidden="true" />
+              {SITE.redes.instagramUsuario}
+            </a>
+            <a
+              href={SITE.redes.threads}
+              target="_blank"
+              rel="noopener noreferrer me"
+              className="inline-flex items-center gap-2 px-5 py-2 rounded-full border border-[#d4af37]/25 text-[#e3dbe8]/85 hover:border-[#d4af37] hover:text-[#fcf6ba] transition-all text-xs font-semibold"
+            >
+              Threads {SITE.redes.threadsUsuario}
+            </a>
+            <a
+              href={SITE.redes.instagramCtm}
+              target="_blank"
+              rel="noopener noreferrer me"
+              className="inline-flex items-center gap-2 px-5 py-2 rounded-full border border-[#d4af37]/25 text-[#e3dbe8]/85 hover:border-[#d4af37] hover:text-[#fcf6ba] transition-all text-xs font-semibold"
+            >
+              <FaInstagram aria-hidden="true" />
+              CTM {SITE.redes.instagramCtmUsuario}
+            </a>
+            <a
+              href={SITE.redes.ctm}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-xs text-[#fcf6ba]/70 hover:text-[#fcf6ba] underline underline-offset-2 transition"
+            >
+              Treina com a gente? Conheça o CTM Cabapuã
+            </a>
+          </div>
+
+          <nav aria-label="Links do rodapé" className="flex flex-wrap justify-center md:justify-end gap-x-4 gap-y-1 text-xs text-[#e3dbe8]/70">
+            <Link href="/mobilidade" className="hover:text-[#fcf6ba] transition">Serviços</Link>
+            <Link href="/corpo-mente" className="hover:text-[#fcf6ba] transition">Sobre</Link>
+            <Link href="/blog" className="hover:text-[#fcf6ba] transition">Blog</Link>
+            <Link href="/contato" className="hover:text-[#fcf6ba] transition">Contato</Link>
+          </nav>
         </div>
       </div>
 
@@ -107,7 +139,7 @@ export default function Footer() {
 
       {/* Copyright */}
       <div className="mt-8 pt-4 border-t border-white/10 text-center text-[10px] text-[#e3dbe8]/50">
-        © {new Date().getFullYear()} Clínica Selene — Estética, Massoterapia &amp; Terapias Holísticas. Todos os direitos reservados.
+        © {new Date().getFullYear()} Clínica Selene. Todos os direitos reservados.
       </div>
     </footer>
   )

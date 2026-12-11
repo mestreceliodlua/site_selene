@@ -4,6 +4,9 @@ import { ReactNode } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import ContadorAcessos from '../../components/ContadorAcessos';
+import RedesSociais from '../../components/RedesSociais';
+import WhatsAppFlutuante from '../../components/WhatsAppFlutuante';
+import { SITE } from '../../lib/site';
 
 interface SiteShellProps {
   children: ReactNode;
@@ -14,9 +17,10 @@ export default function SiteShell({ children }: SiteShellProps) {
 
   const navItems = [
     { href: '/', label: 'Início' },
-    { href: '/corpo-mente', label: 'Corpo & Mente' },
-    { href: '/neuroeval', label: 'Avaliação Integrativa' },
-    { href: '/contato', label: 'Contato & Agendamento' },
+    { href: '/mobilidade', label: 'Serviços' },
+    { href: '/corpo-mente', label: 'Sobre' },
+    { href: '/blog', label: 'Blog' },
+    { href: '/contato', label: 'Contato' },
   ];
 
   return (
@@ -40,7 +44,7 @@ export default function SiteShell({ children }: SiteShellProps) {
               </div>
             </Link>
 
-            <nav className="hidden md:flex items-center gap-6">
+            <nav className="hidden lg:flex items-center gap-5" aria-label="Navegação principal">
               {navItems.map((item) => {
                 const isActive = pathname === item.href;
                 return (
@@ -62,7 +66,7 @@ export default function SiteShell({ children }: SiteShellProps) {
             </nav>
 
             <a
-              href="https://wa.me/5511915909002"
+              href={SITE.whatsappAgendar}
               target="_blank"
               rel="noopener noreferrer"
               className="px-5 py-2 rounded-lg font-semibold text-sm transition-all hover:scale-105"
@@ -73,6 +77,19 @@ export default function SiteShell({ children }: SiteShellProps) {
               }}
             >
               WhatsApp
+            </a>
+          </div>
+
+          <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t pt-2" style={{ borderColor: '#2a153b' }}>
+            <RedesSociais variante="compacto" />
+            <a
+              href={SITE.redes.ctm}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[11px] font-semibold hover:underline"
+              style={{ color: '#fcf6ba', fontFamily: 'Open Sans, sans-serif' }}
+            >
+              Treina com a gente? Conheça o CTM Cabapuã ↗
             </a>
           </div>
         </div>
@@ -97,6 +114,9 @@ export default function SiteShell({ children }: SiteShellProps) {
               <p className="text-sm" style={{ color: '#6B4C9A', fontFamily: 'Open Sans, sans-serif' }}>
                 Cuidando de quem você é, de dentro para fora.
               </p>
+              <div className="mt-4">
+                <RedesSociais variante="compacto" />
+              </div>
             </div>
 
             <div>
@@ -105,20 +125,22 @@ export default function SiteShell({ children }: SiteShellProps) {
                 Contato
               </h3>
               <p className="text-sm mb-2" style={{ color: '#E8E0F0', fontFamily: 'Open Sans, sans-serif' }}>
-                📍 Rua Mário de Jesus Rodrigues, 38 — Jardim Maia, Guarulhos/SP — CEP 07115-360
+                📍 {SITE.enderecoCompleto}
               </p>
-              <p className="text-sm mb-2" style={{ color: '#E8E0F0', fontFamily: 'Open Sans, sans-serif' }}>
-                ✉️ seleneclinicaterapeutica@gmail.com
-              </p>
+              <a href={`mailto:${SITE.email}`}
+                 className="block text-sm mb-2 hover:underline break-all"
+                 style={{ color: '#E8E0F0', fontFamily: 'Open Sans, sans-serif' }}>
+                ✉️ {SITE.email}
+              </a>
               <p className="text-xs mb-2" style={{ color: '#6B4C9A', fontFamily: 'Open Sans, sans-serif' }}>
-                🕐 Seg a Sex: 09h00–19h00 · Sáb, Dom e feriados: sob agendamento
+                🕐 {SITE.horarios}
               </p>
-              <a href="https://wa.me/5511915909002" 
+              <a href={SITE.whatsapp} 
                  target="_blank" 
                  rel="noopener noreferrer"
                  className="text-sm hover:underline"
                  style={{ color: '#D4AF37', fontFamily: 'Open Sans, sans-serif' }}>
-                📱 WhatsApp: (11) 91590-9002
+                📱 WhatsApp: {SITE.telefone}
               </a>
             </div>
 
@@ -128,6 +150,21 @@ export default function SiteShell({ children }: SiteShellProps) {
                 Links Rápidos
               </h3>
               <div className="space-y-2">
+              <Link href="/mobilidade"
+                    className="block text-sm hover:underline"
+                    style={{ color: '#E8E0F0', fontFamily: 'Open Sans, sans-serif' }}>
+                Serviços
+              </Link>
+              <Link href="/corpo-mente"
+                    className="block text-sm hover:underline"
+                    style={{ color: '#E8E0F0', fontFamily: 'Open Sans, sans-serif' }}>
+                Sobre a Clínica
+              </Link>
+              <Link href="/blog"
+                    className="block text-sm hover:underline"
+                    style={{ color: '#E8E0F0', fontFamily: 'Open Sans, sans-serif' }}>
+                Blog
+              </Link>
               <Link href="/neuroeval"
                     className="block text-sm hover:underline"
                     style={{ color: '#E8E0F0', fontFamily: 'Open Sans, sans-serif' }}>
@@ -138,6 +175,13 @@ export default function SiteShell({ children }: SiteShellProps) {
                     style={{ color: '#E8E0F0', fontFamily: 'Open Sans, sans-serif' }}>
                 Agendar Sessão
               </Link>
+              <a href={SITE.redes.ctm}
+                 target="_blank"
+                 rel="noopener noreferrer"
+                 className="block text-sm hover:underline"
+                 style={{ color: '#D4AF37', fontFamily: 'Open Sans, sans-serif' }}>
+                CTM Cabapuã ↗
+              </a>
               </div>
             </div>
           </div>
@@ -149,11 +193,13 @@ export default function SiteShell({ children }: SiteShellProps) {
           <div className="pt-6 border-t text-center" 
                style={{ borderColor: '#6B4C9A' }}>
             <p className="text-sm" style={{ color: '#6B4C9A', fontFamily: 'Open Sans, sans-serif' }}>
-              © 2026 Clínica Selene Terapias. Todos os direitos reservados.
+              © 2026 Clínica Selene. Todos os direitos reservados.
             </p>
           </div>
         </div>
       </footer>
+
+      <WhatsAppFlutuante />
     </div>
   );
 }

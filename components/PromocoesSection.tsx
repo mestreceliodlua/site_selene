@@ -91,15 +91,12 @@ export function PromocoesSection() {
           </div>
         </div>
 
-        {/* T.I.M. */}
+        {/* Terapia Integrativa e Mentoria */}
         <div className="relative z-10 rounded-2xl border border-[#d4af37]/40 p-5 text-center mb-8"
           style={{ background: 'rgba(26,12,38,0.70)' }}>
-          <h3 className="text-base font-serif text-[#fcf6ba] font-bold mb-0.5">
-            T.I.M. — Terapia Integrativa do Movimento
+          <h3 className="text-base font-serif text-[#fcf6ba] font-bold mb-2">
+            Terapia Integrativa e Mentoria
           </h3>
-          <p className="text-xs text-[#fcf6ba]/80 font-semibold mb-2">
-            (Atendimento &amp; Mentoria)
-          </p>
           <p className="text-xs text-[#e3dbe8]/60 mb-2">
             Sessão de 50 min com Mestre Célio D&apos;Lua
           </p>

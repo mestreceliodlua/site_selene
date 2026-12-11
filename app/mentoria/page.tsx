@@ -127,7 +127,7 @@ export default function MentoriaPage() {
         <p><strong>4. Direitos do Titular:</strong> O(a) avaliando(a) autoriza o tratamento dos dados para as finalidades aqui descritas. A qualquer momento, é possível exercer os direitos de acesso, correção ou solicitação de exclusão dos dados cadastrais, bastando entrar em contato pelos canais oficiais da Clínica Selene.</p>
         <p class="pdf-signature">
           <strong>Clínica Selene de Terapias</strong><br>
-          Terapia Integrativa do Movimento | Psicanálise | Neurociência Aplicada<br>
+          Terapia Integrativa e Mentoria | Psicanálise | Neurociência Aplicada<br>
           <em>Documento gerado em: ${dataGeracao}</em>
         </p>
       </div>
@@ -367,7 +367,7 @@ export default function MentoriaPage() {
           {!analiseIA && !carregandoIA && !erroIA && (
             <button
               onClick={solicitarAnaliseIA}
-              title="Análise baseada no Método Selene: Neuropsicologia, Psicanálise e Terapia Integrativa do Movimento"
+              title="Análise baseada no Método Selene: Neuropsicologia, Psicanálise e Terapia Integrativa e Mentoria"
               className="w-full py-5 rounded-xl font-bold text-xl transition-all hover:scale-[1.01] shadow-2xl"
               style={{
                 background: 'linear-gradient(135deg, #6B4C9A 0%, #D4AF37 100%)',

@@ -18,7 +18,7 @@ const SERVICOS = [
   'Bambu Terapia',
   'Yoga',
   'Abordagem Integrada',
-  'T.I.M. — Terapia Integrativa do Movimento (Atendimento & Mentoria)',
+  'Terapia Integrativa e Mentoria',
   'Mentoria / Psicanálise',
   'Hipnoterapia',
   'Terapia Cognitivo-Comportamental',
@@ -330,7 +330,7 @@ export default function ContatoPage() {
                 <h3 className="text-xl font-bold text-[#fcf6ba] mb-1">Roscelio P. Silva</h3>
                 <p className="text-[#D4AF37] font-semibold text-sm">Mestre Célio D&apos;Lua</p>
                 <div className="mt-4 flex flex-wrap justify-center gap-2 text-xs">
-                  {['Educador Físico','IBRATH','CBPC','Medicina Chinesa','Acupuntura','Neuropsicologia','T.I.M.'].map(tag => (
+                  {['Educador Físico','IBRATH','CBPC','Medicina Chinesa','Acupuntura','Neuropsicologia','Terapia Integrativa e Mentoria'].map(tag => (
                     <span key={tag} className="px-2 py-1 rounded-full border border-[#D4AF37]/40 text-[#fcf6ba]">{tag}</span>
                   ))}
                 </div>
@@ -341,7 +341,7 @@ export default function ContatoPage() {
                 <p>
                   Atendimento conduzido por <strong className="text-[#fcf6ba]">Mestre Célio D&apos;Lua (Roscelio Pereira Silva)</strong> —
                   Educador Físico, Terapeuta Holístico (IBRATH), Psicanalista (CBPC), especialista em Medicina Chinesa
-                  e Acupuntura, Neuropsicologia e criador do método <strong className="text-[#fcf6ba]">Terapia Integrativa do Movimento (T.I.M.)</strong>.
+                  e Acupuntura, Neuropsicologia e criador do método <strong className="text-[#fcf6ba]">Terapia Integrativa e Mentoria</strong>.
                 </p>
                 <p>
                   A <strong className="text-[#fcf6ba]">Clínica Selene</strong>, fundada em 2023 em Guarulhos/SP, oferece atendimento

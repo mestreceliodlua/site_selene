@@ -7,7 +7,7 @@ import MapaLocal from '../../components/MapaLocal'
 const SERVICOS = [
   'Shiatsu', 'Quiropraxia', 'Reiki', 'Liberação Miofascial',
   'Drenagem Linfática', 'Massoterapia', 'Reflexologia', 'Bambu Terapia', 'Yoga',
-  'Abordagem Integrada', 'T.I.M. — Terapia Integrativa do Movimento (Atendimento & Mentoria)',
+  'Abordagem Integrada', 'Terapia Integrativa e Mentoria',
   'Mentoria / Psicanálise', 'Terapia Cognitivo-Comportamental', 'Hipnoterapia',
   'Avaliação Integrativa',
 ]

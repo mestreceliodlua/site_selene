@@ -227,7 +227,7 @@ export default function HomePage() {
               <p className="text-sm text-[#4a3b5c] leading-relaxed mb-4">
                 <strong>Roscelio Pereira Silva</strong> — Educador Físico, Terapeuta Holístico (IBRATH),
                 Psicanalista (CBPC), especialista em Medicina Chinesa e Acupuntura, Neuropsicologia e
-                criador do método <strong>Terapia Integrativa do Movimento (T.I.M.)</strong>.
+                criador do método <strong>Terapia Integrativa e Mentoria</strong>.
               </p>
               <a
                 href="/contato"

@@ -146,7 +146,7 @@ const [falando, setFalando] = useState(false)
       <div className="container mx-auto max-w-3xl">
         <div className="text-center mb-8">
           <h1 className="text-4xl md:text-5xl font-serif text-[#D4AF37] mb-2">Mentiva</h1>
-          <p className="text-[#6B4C9A] text-lg">Micro-mentoria guiada pela Terapia Integrativa do Movimento.</p>
+          <p className="text-[#6B4C9A] text-lg">Micro-mentoria guiada pela Terapia Integrativa e Mentoria.</p>
         </div>
 
         {erro && (

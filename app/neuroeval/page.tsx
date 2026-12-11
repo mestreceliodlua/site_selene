@@ -562,7 +562,7 @@ ${cruzamento.length > 0 ? cruzamento.join('\n') : 'Nenhum alerta de cruzamento i
                     background: 'linear-gradient(135deg, #fcf6ba 0%, #D4AF37 50%, #F4E8C1 100%)',
                     WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text'
                   }}>
-                Avaliação Integrativa
+                Avaliação NeuroEval
               </h1>
               <p className="text-center text-sm mb-8"
                  style={{ color: '#E8E0F0', fontFamily: 'Open Sans, sans-serif' }}>
@@ -714,7 +714,7 @@ ${cruzamento.length > 0 ? cruzamento.join('\n') : 'Nenhum alerta de cruzamento i
                     background: 'linear-gradient(135deg, #fcf6ba 0%, #D4AF37 50%, #F4E8C1 100%)',
                     WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text'
                   }}>
-                Avaliação Integrativa
+                Avaliação NeuroEval
               </h1>
 
               <p className="text-center text-sm mb-10"

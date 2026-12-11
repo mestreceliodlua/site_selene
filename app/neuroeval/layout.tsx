@@ -1,10 +1,12 @@
 import type { Metadata } from 'next';
 
+const TITULO = 'Avaliação NeuroEval | Clínica Selene';
+
 const DESCRICAO =
-  'Avaliação Integrativa da Clínica Selene: perfil inicial, histórico corporal e emocional e mapeamento personalizado conduzido por Mestre Célio D\'Lua.';
+  'Avaliação NeuroEval da Clínica Selene: avaliação integrativa com perfil inicial, histórico corporal e emocional e mapeamento personalizado conduzido por Mestre Célio D\'Lua.';
 
 export const metadata: Metadata = {
-  title: 'Avaliação Integrativa | Clínica Selene',
+  title: TITULO,
   description: DESCRICAO,
   alternates: { canonical: '/neuroeval' },
   openGraph: {
@@ -12,9 +14,9 @@ export const metadata: Metadata = {
     locale: 'pt_BR',
     url: '/neuroeval',
     siteName: 'Clínica Selene',
-    title: 'Avaliação Integrativa | Clínica Selene',
+    title: TITULO,
     description: DESCRICAO,
-    images: [{ url: '/images/selene-og.jpg', width: 1200, height: 630, alt: 'Avaliação Integrativa da Clínica Selene' }],
+    images: [{ url: '/images/selene-og.jpg', width: 1200, height: 630, alt: 'Avaliação NeuroEval da Clínica Selene' }],
   },
 };
 

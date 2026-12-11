@@ -19,6 +19,7 @@ const ESPACO_SITE = 'clinica-selene';
 const ESPACO_PAGINAS = 'clinica-selene-paginas';
 const CHAVE_SITE = 'selene-contador-site';
 const TEMPO_LIMITE = 7000;
+const VALIDADE_CACHE = 5 * 60 * 1000;
 
 interface ContadorAcessosProps {
   className?: string;
@@ -27,6 +28,10 @@ interface ContadorAcessosProps {
 interface Numeros {
   site: number;
   pagina: number;
+}
+
+interface CacheNumeros extends Numeros {
+  salvoEm: number;
 }
 
 const formatador = new Intl.NumberFormat('pt-BR');
@@ -55,6 +60,28 @@ function marcarSessao(chave: string): void {
 function limparSessao(chave: string): void {
   try {
     sessionStorage.removeItem(chave);
+  } catch {
+    /* ignora */
+  }
+}
+
+function lerCache(slug: string): Numeros | null {
+  try {
+    const bruto = sessionStorage.getItem(`selene-contador-cache-${slug}`);
+    if (!bruto) return null;
+    const dados = JSON.parse(bruto) as CacheNumeros;
+    if (typeof dados?.site !== 'number' || typeof dados?.pagina !== 'number') return null;
+    if (Date.now() - dados.salvoEm > VALIDADE_CACHE) return null;
+    return { site: dados.site, pagina: dados.pagina };
+  } catch {
+    return null;
+  }
+}
+
+function salvarCache(slug: string, numeros: Numeros): void {
+  try {
+    const dados: CacheNumeros = { ...numeros, salvoEm: Date.now() };
+    sessionStorage.setItem(`selene-contador-cache-${slug}`, JSON.stringify(dados));
   } catch {
     /* ignora */
   }
@@ -90,6 +117,17 @@ export default function ContadorAcessos({ className = '' }: ContadorAcessosProps
     const slug = slugDaPagina(pathname);
     const chavePagina = `selene-contador-pagina-${slug}`;
 
+    // Resultado recente já disponível: evita nova requisição ao serviço externo.
+    const emCache = lerCache(slug);
+    if (emCache) {
+      setNumeros(emCache);
+      clearTimeout(limite);
+      return () => {
+        montado.current = false;
+        controle.abort();
+      };
+    }
+
     const jaContouSite = lerSessao(CHAVE_SITE);
     const jaContouPagina = lerSessao(chavePagina);
 
@@ -112,10 +150,12 @@ export default function ContadorAcessos({ className = '' }: ContadorAcessosProps
 
       if (resultadoSite === null && resultadoPagina === null) return;
 
-      setNumeros({
+      const valores: Numeros = {
         site: resultadoSite ?? 0,
         pagina: resultadoPagina ?? 0,
-      });
+      };
+      setNumeros(valores);
+      salvarCache(slug, valores);
     })();
 
     return () => {

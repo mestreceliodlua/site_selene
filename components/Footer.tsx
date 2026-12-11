@@ -126,7 +126,7 @@ export default function Footer() {
           <nav aria-label="Links do rodapé" className="flex flex-wrap justify-center md:justify-end gap-x-4 gap-y-1 text-xs text-[#e3dbe8]/70">
             <Link href="/mobilidade" className="hover:text-[#fcf6ba] transition">Serviços</Link>
             <Link href="/corpo-mente" className="hover:text-[#fcf6ba] transition">Sobre</Link>
-            <Link href="/neuroeval" className="hover:text-[#fcf6ba] transition">Avaliação Integrativa</Link>
+            <Link href="/neuroeval" className="hover:text-[#fcf6ba] transition">NeuroEval</Link>
             <Link href="/blog" className="hover:text-[#fcf6ba] transition">Blog</Link>
             <Link href="/contato" className="hover:text-[#fcf6ba] transition">Contato</Link>
           </nav>

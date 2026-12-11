@@ -178,7 +178,7 @@ export default function MentoriaPage() {
                 boxShadow: '0 4px 20px rgba(212,175,55,0.4)'
               }}
             >
-              Iniciar Avaliação Integrativa
+              Iniciar o NeuroEval
             </button>
           </div>
         </div>
@@ -494,7 +494,7 @@ export default function MentoriaPage() {
                     fontFamily: 'Open Sans, sans-serif'
                   }}
                 >
-                  🔄 Refazer Avaliação
+                  🔄 Refazer o NeuroEval
                 </button>
               </div>
             </div>

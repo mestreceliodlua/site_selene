@@ -248,7 +248,7 @@ export default function CorpoMentePage() {
                 href="/neuroeval"
                 className="px-8 py-4 rounded-full text-base font-semibold border-2 border-[#6B4C9A]/50 text-[#2a153b] hover:bg-[#6B4C9A]/10 transition-all"
               >
-                Fazer Triagem Gratuita
+                Fazer o NeuroEval
               </Link>
             </div>
           </div>

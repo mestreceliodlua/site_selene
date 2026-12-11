@@ -19,7 +19,7 @@ export default function SiteShell({ children }: SiteShellProps) {
     { href: '/', label: 'Início' },
     { href: '/mobilidade', label: 'Serviços' },
     { href: '/corpo-mente', label: 'Sobre' },
-    { href: '/neuroeval', label: 'Avaliação Integrativa' },
+    { href: '/neuroeval', label: 'NeuroEval' },
     { href: '/blog', label: 'Blog' },
     { href: '/contato', label: 'Contato' },
   ];
@@ -169,7 +169,7 @@ export default function SiteShell({ children }: SiteShellProps) {
               <Link href="/neuroeval"
                     className="block text-sm hover:underline"
                     style={{ color: '#E8E0F0', fontFamily: 'Open Sans, sans-serif' }}>
-                Avaliação Integrativa
+                NeuroEval
               </Link>
               <Link href="/contato"
                     className="block text-sm hover:underline"

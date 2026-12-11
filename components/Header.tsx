@@ -15,7 +15,7 @@ const NAV_ITEMS = [
   { href: '/',            label: 'Início' },
   { href: '/mobilidade',  label: 'Serviços' },
   { href: '/corpo-mente', label: 'Sobre' },
-  { href: '/neuroeval',   label: 'Avaliação Integrativa' },
+  { href: '/neuroeval',   label: 'NeuroEval' },
   { href: '/blog',        label: 'Blog' },
   { href: '/contato',     label: 'Contato' },
 ]

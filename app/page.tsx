@@ -86,7 +86,7 @@ export default function HomePage() {
             </a>
             <a href="/neuroeval"
               className="px-8 py-4 rounded-full text-base font-semibold border-2 border-[#D4AF37]/60 text-[#f0e8ff] hover:bg-white/10 transition-all">
-              Avaliação Integrativa
+              NeuroEval
             </a>
           </div>
         </div>
@@ -162,7 +162,7 @@ export default function HomePage() {
           </div>
         </div>
 
-        {/* ── Avaliação Integrativa ────────────────────────── */}
+        {/* ── NeuroEval ───────────────────────────────────── */}
         <section className="container mx-auto px-6 pb-4 max-w-5xl">
           <div className="glass-card rounded-3xl p-6 md:p-8 shadow-xl grid md:grid-cols-[auto_1fr] gap-6 items-center">
             <div className="mx-auto md:mx-0 w-16 h-16 rounded-2xl bg-[#6B4C9A]/15 flex items-center justify-center border border-[#d4af37]/40">
@@ -176,15 +176,16 @@ export default function HomePage() {
                 Primeiro passo
               </p>
               <h2 className="text-2xl md:text-3xl font-serif text-[#2a153b] font-bold mb-2">
-                Avaliação Integrativa
+                NeuroEval
               </h2>
               <p className="text-sm text-[#4a3b5c] leading-relaxed mb-4 max-w-xl">
-                Perfil inicial, histórico corporal e emocional e mapeamento personalizado, para indicar
-                o conjunto de terapias mais adequado ao seu momento.
+                Avaliação integrativa em três etapas: perfil inicial, histórico corporal e emocional e
+                47 perguntas que geram um mapeamento personalizado, indicando o conjunto de terapias
+                mais adequado ao seu momento.
               </p>
               <div className="flex flex-col sm:flex-row gap-3 justify-center md:justify-start">
                 <a href="/neuroeval" className="btn-gold px-7 py-3 rounded-full text-sm font-bold">
-                  Fazer a Avaliação Integrativa
+                  Fazer o NeuroEval
                 </a>
                 <a
                   href={SITE.whatsappAgendar}
